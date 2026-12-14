@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>그룹 VIP 컨시어지 교육 시뮬레이션</title>
-<meta name="description" content="상황판 · 업무 케이스 · 실습. 직원 교육용 컨시어지 시뮬레이션(가상 상황).">
+<meta name="description" content="상황판 · 업무 케이스 · 돌발 대응. 컨시어지 교육용 시뮬레이션(가상 상황).">
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="그룹 VIP 컨시어지 교육 시뮬레이션">
-<meta property="og:description" content="오늘의 상황판 · 업무 케이스 6가지 · 고객 한 분 끝까지 모시기 실습 (교육용, 가상 상황)">
+<meta property="og:description" content="오늘의 상황판 · 업무 케이스 · 돌발 대응 (교육용, 가상 상황)">
 <meta property="og:image" content="https://bylee15.github.io/vip-protocol-demo/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -210,14 +210,6 @@ button{font:inherit;cursor:pointer}
 .sub-h{margin:20px 0 0;font-size:17px}
 .tag.appr{border-color:var(--ok);color:var(--ok);background:#fff}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.clockbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--navy);color:#fff;padding:12px 16px;margin-bottom:14px}
-.clock{display:flex;flex-direction:column;line-height:1.15;margin-right:6px;min-width:96px}
-.clock .en{font-size:11px;color:var(--bronze-l)}
-.clock b{font-family:Roboto,sans-serif;font-size:32px;font-weight:500}
-.clockbar .btn{background:var(--bronze);border-color:var(--bronze)}
-.clockbar .btn.line{background:transparent;color:#fff;border-color:#59606d}
-.clockbar input[type=range]{flex:1;min-width:160px;accent-color:#b39e8a}
-.clockbar .small{color:#aab0b8}
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--line)}
 .kpi{padding:12px 14px;border-right:1px solid var(--line)}
 .kpi:last-child{border-right:0}
@@ -317,9 +309,6 @@ button{font:inherit;cursor:pointer}
 .risk{width:100%;border-collapse:collapse;font-size:14.5px}
 .risk td,.risk th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:left;vertical-align:top}
 .risk th{width:32%;font-weight:700}
-.quiz{border:1px solid var(--line);padding:12px 14px;margin-bottom:10px}
-.quiz .qq{font-weight:500}
-.quiz .qa{margin-top:8px;padding:10px 12px;background:var(--ok-bg);border-left:3px solid var(--ok);font-size:15px}
 .calc{border:1px solid var(--bronze-l);background:#fffdf9;padding:14px 16px;margin-bottom:16px}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
 .ctl input[type=range]{flex:1;min-width:180px;accent-color:#9d836a}
@@ -345,7 +334,6 @@ button{font:inherit;cursor:pointer}
   .ctimes div{border-right:0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
   .ctimes b{display:inline;font-size:19px;min-width:64px}
   .gaxis,.gr{grid-template-columns:96px 1fr}
-  .clock b{font-size:28px}
   .kpi b{font-size:28px}
   .mgrid{grid-template-columns:1fr}
   .stepper li{font-size:11.5px}
@@ -393,11 +381,11 @@ footer b{color:#e3d8cb;font-weight:500}
   <div class="wrap">
     <div class="en">Group VIP Concierge — Training Simulation</div>
     <h1>사업장 밖 VIP 일정을<br>한 창구에서 끝까지</h1>
-    <p>직원 교육용 컨시어지 시뮬레이션입니다. 상황판에서 오늘의 요청 흐름을 보고, 업무 케이스로 절차를 익힌 뒤, 실습에서 고객 한 분을 처음부터 끝까지 모셔 봅니다.</p>
+    <p>상황판에서 오늘의 요청을 한눈에 보고, 업무 케이스로 절차를 익히고, 돌발 상황에서 AI 대안과 사람의 결정을 직접 해 봅니다.</p>
     <div class="guest-strip">
       <span><b>상황판</b> 오늘 요청 한눈에</span>
       <span><b>업무 케이스</b> 6가지 절차</span>
-      <span><b>실습</b> 고객 한 분 끝까지</span>
+      <span><b>돌발 대응</b> AI 대안 · 사람 결정</span>
       <span>AI는 먼저 알리고 · <b>사람이 결정</b></span>
     </div>
   </div>
@@ -407,10 +395,7 @@ footer b{color:#e3d8cb;font-weight:500}
   <div class="wrap" id="tabs">
     <button class="tab" data-s="5"><span class="en">Board</span><b>상황판</b></button>
     <button class="tab" data-s="6"><span class="en">Cases</span><b>업무 케이스</b></button>
-    <button class="tab" data-s="1"><span class="en">Practice 01</span><b>고객 기억 카드</b></button>
-    <button class="tab" data-s="2"><span class="en">Practice 02</span><b>돌발 상황 실습</b></button>
-    <button class="tab" data-s="3"><span class="en">Practice 03</span><b>그룹 연계</b></button>
-    <button class="tab" data-s="4"><span class="en">Summary</span><b>교육 정리</b></button>
+    <button class="tab" data-s="2"><span class="en">Live Change</span><b>돌발 대응</b></button>
   </div>
 </nav>
 
@@ -420,30 +405,21 @@ footer b{color:#e3d8cb;font-weight:500}
     <div class="wrap">
       <div class="scene-head">
         <div>
-          <div class="en">Board · Today</div>
+          <div class="en">Board · Today 17:00</div>
           <h2>컨시어지 상황판 — 오늘 누가 요청했고, 어디까지 왔나</h2>
-          <p class="lead">교육용 가상 상황입니다. ▶ 재생을 누르면 시간이 흐르며 새 요청이 들어오고 단계가 바뀝니다. AI가 먼저 알린 위험은 담당자가 승인해야 처리되고, 그냥 두면 그 일이 멈춥니다.</p>
+          <p class="lead">오늘 17:00 기준 가상 상황입니다. AI가 먼저 알린 일을 담당자가 승인하면 카드가 다음 단계로 넘어갑니다.</p>
         </div>
-        <div class="legend"><span class="tag live">시뮬레이션에서 작동</span><span class="tag ai">AI 알림 · 담당자 승인</span></div>
-      </div>
-      <div class="clockbar">
-        <div class="clock"><span class="en">Simulation Time</span><b id="clockT">14:20</b></div>
-        <button class="btn" id="playBtn">▶ 재생</button>
-        <button class="btn line" id="clockReset">⟲ 14:20으로</button>
-        <input type="range" id="clock" min="360" max="1320" step="5" value="860" aria-label="시뮬레이션 시각">
-        <span class="small">끌어서 시간을 옮겨 보세요</span>
+        <div class="legend"><span class="tag ai">AI 알림 · 담당자 승인</span><button class="btn sm line" id="boardReset">⟲ 처음 상태로</button></div>
       </div>
       <div class="kpis" id="kpis"></div>
       <h3 class="sub-h">진행 단계별 요청 <span class="small muted">카드를 누르면 자세히 보입니다</span></h3>
       <div class="kanban" id="kanban"></div>
       <div class="grid g-side" style="margin-top:16px">
-        <div class="box"><h3>오늘 일정 한눈에 <span class="small muted">시간대별 · 색은 현재 단계 · 빨간 선은 지금</span></h3><div class="box-b" id="gantt"></div></div>
         <div class="box"><h3>✦ AI가 먼저 알린 것 <span id="alertCount" class="small muted"></span></h3><div class="box-b" id="alerts"></div></div>
-      </div>
-      <div class="grid g3" style="margin-top:16px">
-        <div class="box"><h3>누가 요청했나</h3><div class="box-b" id="barsDept"></div></div>
-        <div class="box"><h3>어떤 서비스인가</h3><div class="box-b" id="barsSvc"></div></div>
-        <div class="box"><h3>담당자별 진행</h3><div class="box-b" id="barsStaff"></div></div>
+        <div class="grid" style="align-content:start">
+          <div class="box"><h3>누가 요청했나</h3><div class="box-b" id="barsDept"></div></div>
+          <div class="box"><h3>어떤 서비스인가</h3><div class="box-b" id="barsSvc"></div></div>
+        </div>
       </div>
       <div class="next-row"><span></span><button class="btn" data-go="6">다음: 업무 케이스 →</button></div>
     </div>
@@ -456,29 +432,13 @@ footer b{color:#e3d8cb;font-weight:500}
         <div>
           <div class="en">Cases · Process</div>
           <h2>업무 케이스 — 사업장을 나서는 순간부터 공항까지</h2>
-          <p class="lead">호텔·카지노 밖 일정과 입출국 지원, 자주 맡는 여섯 가지 업무의 절차를 익힙니다. 누가 무엇을 하고, AI는 어디서 돕고, 사람은 어디서 승인하는지 보세요.</p>
+          <p class="lead">호텔·카지노 밖 일정과 입출국 지원, 자주 맡는 여섯 가지 업무입니다. 누가 무엇을 하고, AI는 어디서 돕고(✦), 사람은 어디서 승인하는지(✓) 보세요.</p>
         </div>
         <div class="legend"><span class="tag ai">✦ AI 도우미</span><span class="tag appr">사람 승인</span></div>
       </div>
       <div class="ctiles" id="caseTiles"></div>
       <div id="caseBoard"></div>
-      <div class="next-row"><button class="btn line" data-go="5">← 상황판</button><button class="btn" data-go="1">다음: 실습 01 고객 기억 카드 →</button></div>
-    </div>
-  </section>
-
-  <!-- SCENE 1 -->
-  <section class="scene" id="s1">
-    <div class="wrap">
-      <div class="scene-head">
-        <div>
-          <div class="en">Practice 01 · Guest Memory</div>
-          <h2>고객 기억 카드 — 담당자가 바뀌어도 이어집니다</h2>
-          <p class="lead">지난 방문의 요청과 변경 내역이 개인 수첩이나 메신저가 아니라 회사의 카드에 남습니다. 다시 오시면 누가 맡아도 같은 기준으로 모십니다.</p>
-        </div>
-        <div class="legend"><span class="tag live">시뮬레이션에서 작동</span><span class="tag later">실제 업무 때 연결</span></div>
-      </div>
-      <div id="s1body"></div>
-      <div class="next-row"><button class="btn line" data-go="6">← 업무 케이스</button><button class="btn" data-go="2">다음 실습: 돌발 상황 대응 →</button></div>
+      <div class="next-row"><button class="btn line" data-go="5">← 상황판</button><button class="btn" data-go="2">다음: 돌발 대응 →</button></div>
     </div>
   </section>
 
@@ -487,11 +447,11 @@ footer b{color:#e3d8cb;font-weight:500}
     <div class="wrap">
       <div class="scene-head">
         <div>
-          <div class="en">Practice 02 · Live Change</div>
+          <div class="en">Live Change · AI + Human</div>
           <h2>면담이 길어지면 — AI가 대안을 내고, 담당자가 결정합니다</h2>
           <p class="lead">비서실이 식당과 기사에게 각각 연락하지 않아도 됩니다. 전담자가 대안을 고르고 승인하면 연락이 나가고, 비서실은 결과 보고 한 건만 받습니다.</p>
         </div>
-        <div class="legend"><span class="tag live">시뮬레이션에서 작동</span><span class="tag ai">AI 초안 · 담당자 확인</span></div>
+        <div class="legend"><span class="tag ai">AI 초안 · 담당자 확인</span></div>
       </div>
       <div class="grid g-side">
         <div class="box">
@@ -504,96 +464,21 @@ footer b{color:#e3d8cb;font-weight:500}
       </div>
       <div id="s2opts"></div>
       <div id="s2decide"></div>
-      <div class="next-row"><button class="btn line" data-go="1">← 고객 기억 카드</button><button class="btn" data-go="3">다음 실습: 그룹 연계 현황 →</button></div>
+      <div class="princ" style="margin-top:30px">
+        <div><b>AI는 먼저 알립니다</b><span class="muted small">위험을 먼저 찾고 대안과 문안 초안을 준비합니다.</span></div>
+        <div><b>사람이 결정합니다</b><span class="muted small">승인은 전담자, 한도를 넘는 비용은 비서실.</span></div>
+        <div><b>기록은 회사에 남습니다</b><span class="muted small">고객 기억 카드로 담당자가 바뀌어도 이어집니다.</span></div>
+        <div><b>연락은 한 창구로</b><span class="muted small">비서실은 결과 보고 한 건만 받습니다.</span></div>
+      </div>
+      <div class="next-row"><button class="btn line" data-go="6">← 업무 케이스</button><button class="btn bronze" id="resetAll">처음부터 다시 보기</button></div>
     </div>
   </section>
 
-  <!-- SCENE 3 -->
-  <section class="scene" id="s3">
-    <div class="wrap">
-      <div class="scene-head">
-        <div>
-          <div class="en">Practice 03 · Group Network</div>
-          <h2>그룹 연계 현황 — 누가 맡았고 무엇이 승인됐는지</h2>
-          <p class="lead">같은 게스트의 일정이 비서실에서 투어, 각 사업장으로 이어집니다. 각 부서는 자기 일에 필요한, 승인된 정보만 봅니다.</p>
-        </div>
-        <div class="legend"><span class="tag live">시뮬레이션에서 작동</span><span class="tag later">실제 업무 때 연결</span></div>
-      </div>
-      <div class="flow" id="flow"></div>
-      <div class="grid g-side" style="margin-top:16px">
-        <div class="box">
-          <h3>부서별로 보이는 화면 <span class="tag live">눌러 보세요</span></h3>
-          <div class="box-b">
-            <div class="roles" id="roles"></div>
-            <table class="vt" id="vt"></table>
-            <p class="note" id="vtNote"></p>
-          </div>
-        </div>
-        <div class="grid" style="align-content:start">
-          <div class="box">
-            <h3>알림 · 승인 기록</h3>
-            <div class="box-b"><ul class="feed" id="feed"></ul></div>
-          </div>
-          <div class="box route">
-            <h3>이동 경로 <span class="small muted">단순 경로도</span></h3>
-            <div class="box-b" id="route"></div>
-          </div>
-        </div>
-      </div>
-      <div class="next-row"><button class="btn line" data-go="2">← 돌발 상황 대응</button><button class="btn" data-go="4">교육 정리 →</button></div>
-    </div>
-  </section>
-
-  <!-- SCENE 4 -->
-  <section class="scene" id="s4">
-    <div class="wrap">
-      <div class="scene-head">
-        <div>
-          <div class="en">Summary · Training Notes</div>
-          <h2>교육 정리 — 시뮬레이션과 실제 업무</h2>
-          <p class="lead">이 시뮬레이션은 직원이 컨시어지 절차와 판단을 익히기 위한 교육용입니다. 실제 예약·발송은 하지 않으며, 실제 업무에서 달라지는 점을 구분해 둡니다.</p>
-        </div>
-      </div>
-      <table class="cmp">
-        <tr><th><span class="tag live">시뮬레이션에서 작동</span><br>이 화면에서 직접 해 볼 수 있음</th>
-          <td><ul>
-            <li>상황판: 시간 흐름에 따른 요청 단계 변화, AI 위험 알림과 담당자 승인</li>
-            <li>업무 케이스 6가지의 절차 · 돌발 대응 · 교육 질문 · 출국 시각 계산</li>
-            <li>고객 기억 카드 · 담당자 교대 시 오늘 챙길 일 정리</li>
-            <li>지연 시간에 따른 일정 다시 계산 (식당 마감, 공항 출발 시각 반영)</li>
-            <li>대안 3가지 비교와 추천 근거 표시</li>
-            <li>추가 비용 승인 기준에 따른 승인 절차 (예시 한도)</li>
-            <li>부서별 열람 범위 제한 · 민감 정보 열람 승인</li>
-          </ul></td></tr>
-        <tr><th><span class="tag later">실제 업무 때 연결</span><br>그룹 협의 · 보안 검토 후</th>
-          <td><ul>
-            <li>식당·기사·사업장 실제 연락 (메일·메신저) — 담당자 확인 후 발송</li>
-            <li>AI 문안 작성 — 사내 승인된 AI 환경에서, 고객을 알아볼 수 없게 처리한 뒤</li>
-            <li>비서실·카지노·호텔과 합의한 정보 공유 기준 반영</li>
-            <li>열람·변경 기록의 보관과 정기 보고</li>
-          </ul></td></tr>
-        <tr><th>하지 않는 것</th>
-          <td><ul>
-            <li>AI가 혼자 결정하거나 발송하지 않습니다</li>
-            <li>고객 실명·건강 정보는 AI에 보내지 않습니다</li>
-            <li>여권·카드 번호는 받지 않습니다</li>
-          </ul></td></tr>
-      </table>
-      <h3 style="margin:28px 0 12px;font-size:18px">이 화면이 지키는 원칙</h3>
-      <div class="princ">
-        <div><b>사람이 결정합니다</b><span class="muted small">AI는 대안과 문안 초안까지. 승인은 전담자, 한도를 넘는 비용은 비서실.</span></div>
-        <div><b>필요한 정보만 봅니다</b><span class="muted small">사업장은 자기 구간만, 민감 정보는 승인된 사람만 열람합니다.</span></div>
-        <div><b>기록은 회사에 남습니다</b><span class="muted small">담당자가 바뀌어도 다음 방문에 그대로 이어집니다.</span></div>
-        <div><b>연락은 한 창구로</b><span class="muted small">비서실은 식당·기사에 따로 연락하지 않고 결과 보고만 받습니다.</span></div>
-      </div>
-      <div class="next-row"><button class="btn line" data-go="3">← 그룹 연계 현황</button><button class="btn bronze" id="resetAll">처음부터 다시 보기</button></div>
-    </div>
-  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <b>교육용 시뮬레이션</b> — 직원 컨시어지 교육을 위한 가상 상황입니다. 등장하는 고객·담당자·식당·일정·금액은 모두 가상이며, 사업장 이름만 실제 그룹 이름을 썼습니다. 실제로 예약하거나 연락하지 않으며, 입력한 내용은 저장되지 않습니다.<br>
+    <b>교육용 시뮬레이션</b> — 직원 컨시어지 교육을 위한 가상 상황입니다. 등장하는 고객·담당자·식당·일정·금액은 모두 가상이며, 사업장 이름만 실제 그룹 이름을 썼습니다. 실제로 예약하거나 연락하지 않으며, 입력한 내용은 저장되지 않습니다. 고객은 코드로만 표시합니다.<br>
     <span class="en" style="font-size:11px;color:#7f8590">Paradise Tour · Sales Team · Training Simulation 2026.12</span>
   </div>
 </footer>
@@ -612,20 +497,6 @@ var won = function(n){ return n.toLocaleString("ko-KR")+"원"; };
 var P = { meetEnd0:750 /*12:30*/, lunch0:780 /*13:00*/, lunchDur:90, lounge0:900 /*15:00*/, loungeDur:90,
           depart:1040 /*17:20*/, lastOrder:840 /*14:00*/, spouseLate:810 /*13:30*/, limit:300000 };
 
-var MEM0 = [
-  {cat:"식사", txt:"조용한 개별 룸을 선호하시고, 식사는 90분 정도 여유 있게 드십니다.", src:"2025.10 방문 · 비서실 전달"},
-  {cat:"식당", txt:"지난번 한식당(가상)을 다시 가고 싶다고 하셨습니다.", src:"2026.04 방문 · 전담자 메모"},
-  {cat:"동반", txt:"배우자분은 점심이 늦어지는 것을 불편해하십니다 (13:30 이후).", src:"2026.04 방문 · 가이드 메모"},
-  {cat:"차량", txt:"뒷좌석 온도는 낮게, 생수는 상온으로 준비합니다.", src:"2025.10 방문 · 기사 메모"},
-  {cat:"공항", txt:"탑승 1시간 전에 공항에 도착하기를 원하십니다.", src:"2026.04 방문 · 수행 비서 요청"},
-  {cat:"선물", txt:"지난번 선물: 전통 다과 세트. 같은 품목은 피합니다.", src:"2026.04 방문 · 비서실 승인"}
-];
-var HIST0 = [
-  {when:"2026.04 · 2회차 방문", txt:"면담 30분 지연 → 오찬 시간 조정, 비서실 결과 보고", who:"전담 김 매니저"},
-  {when:"2026.04 · 2회차 방문", txt:"출국일 항공편 변경(1편 앞당김) → 체크아웃·배차 조정", who:"대체 이 매니저"},
-  {when:"2025.10 · 1회차 방문", txt:"배우자분 일정 분리 요청 → 갤러리 관람 + 가이드 동행 추가", who:"전담 김 매니저"}
-];
-
 /* ---------- 상황판 · 업무 케이스 데이터 (교육용 가상) ---------- */
 var T = function(s){ var p = s.split(":"); return (+p[0])*60 + (+p[1]); };
 var SVC = {arr:"입국 영접", dep:"출국 지원", dine:"외부 식당", family:"동반 가족 외출", gift:"쇼핑 · 기념일", leisure:"골프 · 공연 · 문화"};
@@ -635,7 +506,7 @@ var STAFF = ["김 매니저","이 매니저","박 매니저","정 매니저"];
 var REQ0 = [
  {id:"R-01", dept:"casino", from:"카지노 마케터 · 인천", guest:"G-2103", nat:"일본", pax:3, svc:"arr", title:"입국 영접", where:"인천공항 T2 → 파라다이스시티", staff:"김 매니저", recv:-1, conf:T("08:30"), start:T("10:30"), end:T("11:40"), ai:"기억 카드 반영: 생수 상온, 뒷좌석 온도 낮게"},
  {id:"R-02", dept:"pcity", from:"파라다이스시티 프런트", guest:"G-1877", nat:"대만", pax:2, svc:"dep", title:"출국 지원 (조기 출국)", where:"파라다이스시티 → 인천공항 T1", staff:"이 매니저", recv:-1, conf:-1, start:T("06:30"), end:T("08:00"), ai:"탑승 09:10에서 거꾸로 계산: 로비 06:20, 출발 06:30"},
- {id:"R-03", dept:"sec", from:"비서실", guest:"G-0417", nat:"일본", pax:3, svc:"dine", title:"외부 식당 · 오찬", where:"서울 한식당 개별 룸 (가상)", staff:"김 매니저", recv:-1, conf:T("09:00"), start:T("13:40"), end:T("15:10"), ai:"면담 40분 지연 → 오찬 13:40으로 조정 (실습 02의 상황)"},
+ {id:"R-03", dept:"sec", from:"비서실", guest:"G-0417", nat:"일본", pax:3, svc:"dine", title:"외부 식당 · 오찬", where:"서울 한식당 개별 룸 (가상)", staff:"김 매니저", recv:-1, conf:T("09:00"), start:T("13:40"), end:T("15:10"), ai:"면담 40분 지연 → 오찬 13:40으로 조정 (돌발 대응 화면의 상황)"},
  {id:"R-04", dept:"casino", from:"카지노 마케터 · 워커힐", guest:"G-2290", nat:"싱가포르", pax:2, svc:"gift", title:"쇼핑 동행", where:"서울 시내 면세점 · 백화점", staff:"박 매니저", recv:T("09:20"), conf:T("11:30"), start:T("14:00"), end:T("16:30"), ai:"지난 방문 구매 품목과 겹치지 않게 매장 순서 제안"},
  {id:"R-05", dept:"pcity", from:"파라다이스시티 컨시어지", guest:"G-1650", nat:"일본", pax:3, svc:"family", title:"동반 가족 반나절 외출", where:"인천 송도 일대 (가이드 동행)", staff:"정 매니저", recv:-1, conf:T("10:00"), start:T("13:30"), end:T("17:30"), ai:"아이 동반: 가이드가 1시간마다 상태 보고"},
  {id:"R-06", dept:"casino", from:"카지노 마케터 · 인천", guest:"G-1904", nat:"일본", pax:4, svc:"leisure", title:"골프 예약 · 이동", where:"인천 인근 골프장 (가상)", staff:"이 매니저", recv:-1, conf:-1, start:T("07:30"), end:T("13:30"), ai:"티타임 07:52 · 클럽하우스 조식 예약"},
@@ -674,8 +545,7 @@ var CASES = [
   [3,1,"체크인 인계 · 의뢰처에 완료 보고 1건"],
   [3,2,"특이사항을 고객 기억 카드 초안으로 정리"],
   [3,0,"결과 확인"]
- ], risks:[["항공편 지연","AI가 먼저 감지 → 기사 대기 · 호텔 도착 시각 조정 → 의뢰처엔 결과만 보고"],["수하물 지연 · 분실","신고 동행, 호텔에 늦은 체크인 알림, 배송 연락처 정리"],["인원 변경","차량 크기 재확인 · 추가 비용은 승인권자 확인"]],
-  quiz:[["항공편이 40분 늦는다는 알림을 받았습니다. 가장 먼저 할 일은?","기사 대기 시각과 호텔 도착 예정 시각을 바꾸고, 의뢰처에는 결과만 한 번 보고합니다."],["영접 피켓에 고객 실명을 크게 써도 될까요?","아니요. 의뢰처와 정한 호칭이나 코드로 표시합니다. 기밀 유지가 먼저입니다."]]},
+ ], risks:[["항공편 지연","AI가 먼저 감지 → 기사 대기 · 호텔 도착 시각 조정 → 의뢰처엔 결과만 보고"],["수하물 지연 · 분실","신고 동행, 호텔에 늦은 체크인 알림, 배송 연락처 정리"],["인원 변경","차량 크기 재확인 · 추가 비용은 승인권자 확인"]]},
  {key:"dep", icon:"🛫", name:"출국 지원", sub:"호텔 → 공항 · 새벽 출국", ex:["R-02","R-09"], steps:[
   [0,0,"출국 일정 · 항공편 공유"],
   [0,2,"탑승 시각에서 거꾸로 계산: 모닝콜 · 로비 · 출발 시각"],
@@ -690,8 +560,7 @@ var CASES = [
   [3,1,"탑승 확인 보고 · 정산 자료 정리"],
   [3,2,"선호 출발 시각 등 다음 방문 메모 초안"],
   [3,0,"결과 확인 · 추가 비용 승인",1]
- ], risks:[["새벽 기사 미도착","출발 15분 전에도 안 오면 예비 차량 즉시 투입"],["체크아웃 지연","전날 호텔에 사전 정산 요청"],["교통 정체","AI 재계산 → 출발 앞당김 제안 → 담당자 승인"]],
-  quiz:[["내일 05:30 출발 건의 기사 확정 기한은?","전날 18:00입니다. 당일 책임자와 예비 차량까지 함께 정합니다."],["탑승 09:10, 파라다이스시티에서는 몇 시에 출발해야 할까요?","공항 도착 07:10(탑승 2시간 전) − 이동 20분 − 예비 15분 = 06:35 출발. 위 계산기로 확인해 보세요."]]},
+ ], risks:[["새벽 기사 미도착","출발 15분 전에도 안 오면 예비 차량 즉시 투입"],["체크아웃 지연","전날 호텔에 사전 정산 요청"],["교통 정체","AI 재계산 → 출발 앞당김 제안 → 담당자 승인"]]},
  {key:"dine", icon:"🍽", name:"외부 식당", sub:"예약 · 이동 · 동행", ex:["R-03","R-11"], steps:[
   [0,0,"식사 목적 · 인원 · 예산 전달",1],
   [0,2,"기억 카드의 선호 · 지난 식당 확인, 후보 3곳 비교"],
@@ -705,8 +574,7 @@ var CASES = [
   [2,1,"원격 대기 · 결제 방식 확인"],
   [3,1,"영수증 · 정산 · 결과 보고"],
   [3,2,"고객 반응 메모를 기억 카드 초안으로"]
- ], risks:[["앞 일정 지연","실습 02에서 직접 해 보기: 시간 변경 · 동반자 먼저 이동 · 장소 변경 중 선택"],["예약 누락","전날 · 당일 두 번 재확인, 대체 식당 미리 확보"],["식사 제한 누락","승인된 담당자만 열람 · 식당엔 필요한 내용만"]],
-  quiz:[["식당에 알레르기 정보를 전달할 때 원칙은?","승인된 범위에서 필요한 내용만 전달합니다. AI에는 보내지 않습니다."],["고객이 원하는 식당이 예산을 넘습니다.","현장에서 정하지 않고 승인권자에게 먼저 묻습니다."]]},
+ ], risks:[["앞 일정 지연","돌발 대응 화면에서 직접 해 보기: 시간 변경 · 동반자 먼저 이동 · 장소 변경 중 선택"],["예약 누락","전날 · 당일 두 번 재확인, 대체 식당 미리 확보"],["식사 제한 누락","승인된 담당자만 열람 · 식당엔 필요한 내용만"]]},
  {key:"family", icon:"👪", name:"동반 가족 외출", sub:"반나절 투어 · 별도 일정", ex:["R-05"], steps:[
   [0,0,"동반 가족 별도 일정 요청 (카지노 마케터)"],
   [0,2,"연령 · 관심사 기준 반나절 코스 2안"],
@@ -720,8 +588,7 @@ var CASES = [
   [2,4,"관람 · 체험"],
   [3,1,"복귀 확인 · 의뢰처 보고"],
   [3,2,"가족 선호를 기억 카드 초안으로"]
- ], risks:[["아이 컨디션","조기 복귀안 + 다음 일정 영향 확인 후 담당자 결정"],["날씨","실내 대안 코스를 미리 하나 준비"],["합류 시각 변경","본 일정 담당(마케터)에게 결과 공유"]],
-  quiz:[["가이드가 '아이가 피곤해한다'고 보고했습니다.","조기 복귀안을 만들고, 저녁 일정에 영향이 없는지 확인한 뒤 담당자가 결정합니다. 상황판 16:30 알림에서 해 볼 수 있습니다."]]},
+ ], risks:[["아이 컨디션","조기 복귀안 + 다음 일정 영향 확인 후 담당자 결정"],["날씨","실내 대안 코스를 미리 하나 준비"],["합류 시각 변경","본 일정 담당(마케터)에게 결과 공유"]]},
  {key:"gift", icon:"🎁", name:"쇼핑 · 기념일", sub:"동행 · 선물 · 기념일 준비", ex:["R-04","R-13"], steps:[
   [0,0,"기념일 · 선물 요청과 예산",1],
   [0,2,"지난 선물 기록 확인 → 겹치지 않는 후보"],
@@ -733,8 +600,7 @@ var CASES = [
   [2,1,"예산 넘는 요청은 승인권자 확인",1],
   [3,1,"정산 · 결과 보고"],
   [3,2,"구매 품목을 기억 카드 초안으로 (다음 중복 방지)"]
- ], risks:[["예산 초과","현장 결정 금지 · 승인권자 확인 후 진행"],["매장 휴무","대체 매장 2곳 미리 확인"],["알레르기 (케이크 · 꽃)","승인된 담당자만 확인"]],
-  quiz:[["고객이 예산을 넘는 품목을 원하십니다.","현장에서 결정하지 않습니다. 승인권자에게 먼저 승인을 받습니다."]]},
+ ], risks:[["예산 초과","현장 결정 금지 · 승인권자 확인 후 진행"],["매장 휴무","대체 매장 2곳 미리 확인"],["알레르기 (케이크 · 꽃)","승인된 담당자만 확인"]]},
  {key:"leisure", icon:"⛳", name:"골프 · 공연 · 문화", sub:"예약 · 좌석 · 웰니스", ex:["R-06","R-07","R-10"], steps:[
   [0,0,"희망 일정 · 인원",1],
   [0,2,"가능 시간대 · 이동 시간 계산, 대체 시간대 제안"],
@@ -746,16 +612,13 @@ var CASES = [
   [2,4,"이용"],
   [3,1,"정산 · 결과 보고"],
   [3,2,"선호 좌석 · 티타임을 기억 카드 초안으로"]
- ], risks:[["확정 회신 없음","재확인 + 대체 좌석 후보 동시 확보"],["우천 (골프)","취소 규정 미리 확인 · 실내 대안"],["이동 지연","도착 시각을 현장에 먼저 알림"]],
-  quiz:[["공연 좌석 확정 회신이 3시간째 없습니다.","재확인 연락과 함께 대체 좌석 후보를 동시에 확보합니다. 상황판 14:00 알림에서 해 볼 수 있습니다."]]}
+ ], risks:[["확정 회신 없음","재확인 + 대체 좌석 후보 동시 확보"],["우천 (골프)","취소 규정 미리 확인 · 실내 대안"],["이동 지연","도착 시각을 현장에 먼저 알림"]]}
 ];
-var HOTELS = {pc:["파라다이스시티",20], wk:["워커힐 (서울)",75], city:["서울 시내 호텔",80]};
-
 var S;
 function fresh(){
-  S = { scene:1, viewer:"main", sens:{main:"locked", sub:"locked"}, delay:40, phase:"idle", step:0, pick:null,
-        dtab:"sec", drafts:{}, costOk:false, exec:[], done:null, memAdded:false, dept:"tour", feedNew:[],
-        now:T("14:20"), play:false, reqs:REQ0.map(function(r){ var o={notes:[]}; for(var k in r) o[k]=r[k]; return o; }), alerts:{}, sel:null, seen:{}, caseKey:"arr", quiz:{}, calc:{hotel:"pc", board:T("09:10")} };
+  S = { scene:5, delay:40, phase:"idle", step:0, pick:null,
+        dtab:"sec", drafts:{}, costOk:false, exec:[], done:null, memAdded:false,
+        now:T("17:00"), reqs:REQ0.map(function(r){ var o={notes:[]}; for(var k in r) o[k]=r[k]; return o; }), alerts:{}, sel:null, seen:{}, caseKey:"arr" };
 }
 fresh();
 
@@ -849,60 +712,6 @@ function go(n, noScroll){
   if(!noScroll){ var y = document.querySelector(".tabs").offsetTop; window.scrollTo({top:y, behavior:"smooth"}); }
 }
 
-/* ---------- SCENE 1 ---------- */
-function r1(){
-  var v = S.viewer, sens = S.sens[v], done = S.done;
-  var mem = MEM0.slice();
-  if(S.memAdded && done){ mem.unshift({cat:"일정", txt:done.memo, src:"오늘 · 전담자 확인 후 추가", isNew:true}); }
-  var hist = HIST0.slice();
-  if(done){ hist.unshift({when:"오늘 · 3회차 방문", txt:done.histTxt, who:"전담 김 매니저 · 비서실 보고 완료", isNew:true}); }
-
-  var h = '';
-  h += '<div class="profile">'
-     + '<div><small>게스트</small><b>A 회장님 (가상)</b></div>'
-     + '<div><small>고객 코드 · 구분</small><b>PG-0417 · 그룹 게스트</b></div>'
-     + '<div><small>이번 방문</small><b>3회째 · 2박 3일 · 동반 2명</b></div>'
-     + '<div><small>담당</small><b>전담 김 매니저 / 대체 이 매니저</b></div>'
-     + '</div>';
-  h += '<div class="viewer"><span class="small muted">지금 보는 사람</span><div class="seg" role="group">'
-     + '<button data-viewer="main" class="'+(v==="main"?"on":"")+'">김 매니저 · 전담</button>'
-     + '<button data-viewer="sub" class="'+(v==="sub"?"on":"")+'">이 매니저 · 대체 담당</button>'
-     + '</div><span class="tag live">눌러 보세요</span></div>';
-  if(v==="sub"){
-    h += '<div class="handover"><b>김 매니저가 오늘 휴가입니다. 같은 카드를 그대로 이어받았습니다.</b>'
-       + ' <span class="tag ai">AI 정리 초안 · 담당자 확인</span>'
-       + '<ol><li>오찬은 개별 룸, 90분 여유 — '+(done? "오늘은 <b>"+fmt(done.o.lunch)+"</b>로 변경됨":"13:00 한식당")+'</li>'
-       + '<li>배우자분 점심이 13:30을 넘지 않게'+(done && done.o.kind==="B" ? " — 오늘은 예비 차량으로 먼저 이동":"")+'</li>'
-       + '<li>김포공항 17:20 출발 고정 (탑승 1시간 전 도착)</li></ol></div>';
-  }
-  h += '<div class="grid g2">';
-  h += '<div class="box"><h3>지난 방문에서 남긴 요청 <span class="small muted">'+mem.length+'건</span></h3><div class="box-b"><ul class="mem">';
-  mem.forEach(function(m){ h += '<li'+(m.isNew?' class="new"':'')+'><span class="cat">'+m.cat+'</span><div>'+esc(m.txt)+(m.isNew?' <span class="pill ok">방금 추가</span>':'')+'<span class="src">'+m.src+'</span></div></li>'; });
-  h += '</ul></div></div>';
-
-  h += '<div class="grid" style="align-content:start">';
-  h += '<div class="box"><h3>변경 내역</h3><div class="box-b"><ul class="tl">';
-  hist.forEach(function(x){ h += '<li'+(x.isNew?' class="new"':'')+'><div class="when">'+x.when+(x.isNew?' <span class="pill ok">실습 02에서 추가</span>':'')+'</div>'+esc(x.txt)+'<div class="when">'+x.who+'</div></li>'; });
-  h += '</ul>'+(done?'':'<p class="note">실습 02에서 결정하면 오늘 기록이 여기에 추가됩니다.</p>')+'</div></div>';
-
-  h += '<div class="sens"><div class="row" style="justify-content:space-between"><b>유의 사항 (민감 정보)</b><span><span class="tag lock">승인된 사람만 열람</span> <span class="tag">AI에 보내지 않음</span></span></div>';
-  var open = sens==="open";
-  h += '<div class="lockline"><span>식사 제한 · 알레르기</span><span class="'+(open?'':'blur')+'">'+(open?'<b>갑각류 알레르기</b>':'●●●●● ●●●●')+'</span></div>';
-  h += '<div class="lockline"><span>종교 · 식사 관련</span><span class="'+(open?'':'blur')+'">'+(open?'<b>식사 중 주류 제외</b>':'●●● ●●●●')+'</span></div>';
-  h += '<div class="lockline"><span>건강 관련</span><span>'+(open?'공유된 내용 없음':'<span class="blur">●●●●</span>')+'</span></div>';
-  if(sens==="locked"){
-    h += '<div class="row" style="margin-top:10px"><button class="btn sm" data-sens="req">열람 요청 (사유: 오찬 메뉴 확인)</button><span class="small muted">승인은 사람별로 따로 받습니다</span></div>';
-  } else if(sens==="req"){
-    h += '<div class="row" style="margin-top:10px"><span class="pill wait">비서실 승인 대기</span><button class="btn sm bronze" data-sens="ok">(실습) 비서실 승인</button></div>';
-  } else {
-    h += '<p class="note" style="margin-top:8px">열람 기록: 오늘 '+(v==="main"?"김 매니저":"이 매니저")+' 열람 · 비서실 승인 · 사유 "오찬 메뉴 확인"</p>';
-  }
-  h += '</div>';
-  h += '</div></div>';
-  h += '<p class="note">이 카드는 고객 코드로 관리합니다. 실명·여권·카드 번호는 받지 않습니다. <span class="tag later">실제 업무에서는 회사 저장소에 보관</span></p>';
-  $("#s1body").innerHTML = h;
-}
-
 /* ---------- SCENE 2 ---------- */
 function schedRows(){
   var o = S.done ? S.done.o : null, d = S.delay, live = S.phase!=="idle" && !S.done;
@@ -940,7 +749,7 @@ function r2(){
     h += '</ul>';
   }
   h += '</div>';
-  h += '<p class="note">실습 화면의 대안은 교육용으로 정해 둔 규칙으로 계산합니다. 실제 업무에서는 AI가 초안을 쓰고 담당자가 확인합니다. <span class="tag later">실제 업무에서는 사내 승인된 AI</span></p>';
+  h += '<p class="note">이 화면의 대안은 교육용으로 정해 둔 규칙으로 계산합니다. 실제 업무에서는 AI가 초안을 쓰고 담당자가 확인합니다. <span class="tag later">실제 업무에서는 사내 승인된 AI</span></p>';
   $("#s2panel").innerHTML = h;
 
   // options
@@ -983,10 +792,10 @@ function r2(){
       if(o.needSec && !S.costOk){
         dh += '<span class="small">추가 비용 '+won(o.cost)+' — 투어 한도를 넘어 <b>비서실 승인</b>이 먼저 필요합니다.</span><button class="btn bronze" id="reqSec">비서실에 비용 승인 요청</button>';
       } else {
-        dh += '<span class="small">선택: <b>'+S.pick+'. '+NAMES[S.pick]+'</b><br><span class="muted">승인하면 '+o.contacts.length+'곳에 연락이 나갑니다 (실습: 실제 발송 없음)</span></span><button class="btn" id="approve">전담자 승인하고 실행</button>';
+        dh += '<span class="small">선택: <b>'+S.pick+'. '+NAMES[S.pick]+'</b><br><span class="muted">승인하면 '+o.contacts.length+'곳에 연락이 나갑니다 (교육용: 실제 발송 없음)</span></span><button class="btn" id="approve">전담자 승인하고 실행</button>';
       }
     } else if(ph==="pending"){
-      dh += '<span class="small"><span class="pill wait">비서실 승인 대기</span> 비용 '+won(o.cost)+' · '+o.costNote+'</span><button class="btn bronze" id="secOk">(실습) 비서실 승인</button>';
+      dh += '<span class="small"><span class="pill wait">비서실 승인 대기</span> 비용 '+won(o.cost)+' · '+o.costNote+'</span><button class="btn bronze" id="secOk">(교육용) 비서실 승인</button>';
     } else if(ph==="running"){
       dh += '<span class="small">연락을 보내는 중입니다…</span>';
     } else {
@@ -995,7 +804,7 @@ function r2(){
     dh += '</div></div>';
 
     dh += '<div class="grid" style="align-content:start">';
-    dh += '<div class="box"><h3>연락 진행 <span class="small muted">실습: 실제 발송 없음</span></h3><div class="box-b"><ul class="exec">';
+    dh += '<div class="box"><h3>연락 진행 <span class="small muted">교육용: 실제 발송 없음</span></h3><div class="box-b"><ul class="exec">';
     o.contacts.forEach(function(c,i){
       var st = S.exec[i]||"", pill = st==="ok"?'<span class="pill ok">확인됨</span>':(st==="sent"?'<span class="pill warn">보냄</span>':'<span class="pill wait">대기</span>');
       dh += '<li><span><b>'+c[0]+'</b><br><span class="small muted">'+c[1]+'</span></span>'+pill+'</li>';
@@ -1006,7 +815,7 @@ function r2(){
          + '<div style="margin-top:12px;padding-top:10px;border-top:1px solid #c9dccf"><div class="small muted">다음 방문에 반영할 메모 <span class="tag ai">AI 정리 초안</span></div>'
          + '<div style="margin:4px 0 8px">'+esc(S.done.memo)+'</div>'
          + (S.memAdded ? '<span class="pill ok">고객 기억 카드에 추가됨</span>' : '<button class="btn sm" id="addMem">확인하고 기억 카드에 추가</button>')
-         + '</div><div class="row" style="margin-top:12px"><button class="btn line sm" data-go="1">실습 01에서 기록 보기</button><button class="btn line sm" data-go="3">실습 03에서 연계 보기</button></div></div>';
+         + '</div></div>';
     }
     dh += '</div></div>';
   }
@@ -1034,13 +843,6 @@ function runExec(){
                : "면담 뒤 오찬은 "+Math.max(30,S.delay)+"분 이상 여유를 두고 잡습니다.";
       var histTxt = "면담 "+S.delay+"분 지연 → "+NAMES[o.kind]+" (오찬 "+fmt(o.lunch)+", 라운지 "+fmt(o.loungeStart)+")"+(o.cost?", 추가 비용 "+won(o.cost)+(o.needSec?" 비서실 승인":" 투어 승인"):"");
       S.done = {o:o, memo:memo, histTxt:histTxt};
-      var now = fmt(P.meetEnd0 + 2);
-      S.feedNew = [
-        {when:now, txt:"투어 전담팀: 면담 "+S.delay+"분 지연에 따른 일정 변경 승인 ("+o.kind+"안)"},
-        o.needSec ? {when:now, txt:"비서실: 추가 비용 "+won(o.cost)+" 승인 ("+o.costNote+")"} : null,
-        {when:fmt(P.meetEnd0 + 4), txt:"워커힐 VIP 라운지: 방문 시간 "+fmt(o.loungeStart)+" 변경 확인"},
-        {when:fmt(P.meetEnd0 + 5), txt:"비서실: 결과 보고 수신"}
-      ].filter(Boolean);
       render(); return;
     }
     S.exec[i] = "sent"; render();
@@ -1049,76 +851,6 @@ function runExec(){
     i++; setTimeout(next, 430);
   };
   next();
-}
-
-/* ---------- SCENE 3 ---------- */
-var ROLES = [
-  ["sec","비서실"],["tour","투어 전담팀"],["pcity","파라다이스시티"],["wk","워커힐 VIP 라운지"],["busan","파라다이스 호텔 부산"],["drv","협력 기사"]
-];
-function viewRows(){
-  var o = S.done ? S.done.o : null;
-  var lunch = o ? fmt(o.lunch) : "13:00", lounge = o ? fmt(o.loungeStart)+"–"+fmt(o.loungeEnd) : "15:00–16:30";
-  var L = null;
-  var rows = [
-    ["게스트 표기", {sec:"A 회장님 · PG-0417", tour:"A 회장님 · PG-0417", pcity:"PG-0417 · 회장님", wk:"PG-0417 · 회장님", busan:"PG-0417 · 회장님", drv:"PG-0417 · 회장님"}],
-    ["방문 목적 (기밀)", {sec:"그룹 면담 · 협력 논의", tour:"그룹 면담 (세부 내용 비공개)", pcity:L, wk:L, busan:L, drv:L}],
-    ["일정", {sec:"전체 일정", tour:"전체 일정 · 변경 이력", pcity:"1일차 체크인 · 스파 · 2일차 09:40 출발", wk:"2일차 방문 "+lounge, busan:"2일차 밤 도착 · 3일차 일정", drv:"자기 운행 구간만 (인계 카드)"}],
-    ["동반", {sec:"배우자분 · 수행 비서", tour:"배우자분 · 수행 비서 · 별도 일정", pcity:"동반 2명", wk:"동반 2명", busan:"동반 2명", drv:"탑승 인원 3명"}],
-    ["식사 제한 (민감)", {sec:"열람 가능", tour:"승인된 담당자만 열람", pcity:"식음 담당만 열람 (승인됨)", wk:L, busan:"식음 담당만 열람 (승인됨)", drv:L}],
-    ["객실 · 차량 선호", {sec:"요약 열람", tour:"전체", pcity:"객실 선호", wk:L, busan:"객실 선호", drv:"뒷좌석 온도 · 생수 상온"}],
-    ["비용 · 정산", {sec:"전체 · 한도 초과 승인", tour:"전체 (한도 내 승인)", pcity:"자기 사업장 청구분", wk:"자기 사업장 청구분", busan:"자기 사업장 청구분", drv:"운행 요금만"}],
-    ["오늘 변경", {sec: o?"결과 보고 수신 · 오찬 "+lunch:"없음", tour: o?"처리 완료 ("+o.kind+"안)":"없음", pcity:L, wk: o?"방문 시간 변경 알림 → "+fmt(o.loungeStart):"없음", busan: o?"변동 없음 (도착 시각 유지)":"없음", drv: o?"인계 카드 갱신됨":"없음"}]
-  ];
-  return rows;
-}
-function r3(){
-  var o = S.done ? S.done.o : null;
-  var nodes = [
-    {step:"01 의뢰", name:"비서실", who:"방문 목적 · 공유 정보 · 예산 결정", job:"승인 완료: 공유 범위, 예산", st:"ok", stT:"승인 완료", upd: o? "결과 보고 받음"+(o.needSec?" · 비용 승인":"") : ""},
-    {step:"02 전담", name:"투어 전담팀", who:"전담 김 매니저 · 대체 이 매니저", job:"예약부터 귀환까지 책임", st:"warn", stT:"진행 중", upd: o? "지연 대응 완료 ("+o.kind+"안)":""},
-    {step:"03 1일차", name:"파라다이스시티", who:"객실 · 씨메르 스파", job:"체크인 · 스파 · 다음 날 출발", st:"ok", stT:"완료"},
-    {step:"04 2일차", name:"파라다이스 카지노 워커힐", who:"VIP 라운지", job:"방문 "+(o? fmt(o.loungeStart)+"–"+fmt(o.loungeEnd) : "15:00–16:30"), st:"wait", stT:"예정", upd: o? "시간 변경 알림 확인":""},
-    {step:"05 2~3일차", name:"파라다이스 호텔 부산", who:"객실 · 식음", job:"밤 도착 · 3일차 일정", st:"wait", stT:"예정"},
-    {step:"다음 방문", name:"제주 · 도고", who:"파라다이스 카지노 제주 · 파라다이스 스파 도고", job:"후보 · 아직 공유한 정보 없음", st:"wait", stT:"대기", wait:true}
-  ];
-  $("#flow").innerHTML = nodes.map(function(n){
-    return '<div class="node'+(n.wait?" wait":"")+'"><div class="step en">'+n.step+'</div><h4>'+n.name+'</h4><div class="who">'+n.who+'</div><div class="job">'+n.job+'</div><span class="pill '+n.st+'" style="margin-left:0">'+n.stT+'</span>'+(n.upd?'<div class="upd">'+n.upd+'</div>':'')+'</div>';
-  }).join("");
-
-  $("#roles").innerHTML = ROLES.map(function(r){ return '<button data-dept="'+r[0]+'" class="'+(S.dept===r[0]?"on":"")+'">'+r[1]+'</button>'; }).join("");
-  var rows = viewRows(), shown = 0;
-  $("#vt").innerHTML = rows.map(function(r){
-    var v = r[1][S.dept];
-    if(v) shown++;
-    return '<tr><th>'+r[0]+'</th>'+(v? '<td>'+esc(v)+'</td>' : '<td class="locked">🔒 공유 대상 아님</td>')+'</tr>';
-  }).join("");
-  var name = ROLES.filter(function(r){return r[0]===S.dept;})[0][1];
-  $("#vtNote").textContent = name+" 화면에는 "+rows.length+"개 항목 중 "+shown+"개만 보입니다. 공유 범위는 비서실이 정하고, 그룹과 합의한 기준을 따릅니다.";
-
-  var base = [
-    {when:"D-7", txt:"비서실: 방문 의뢰 · 공유 정보 범위 · 예산 승인"},
-    {when:"D-5", txt:"투어: 식당·차량 예약, 대안 식당과 예비 차량 확보"},
-    {when:"D-1", txt:"파라다이스시티 · 워커힐 · 호텔부산: 일정 공유 확인"},
-    {when:"1일차", txt:"파라다이스시티: 체크인 완료 · 스파 이용"}
-  ];
-  var all = base.map(function(x){return '<li><span class="when">'+x.when+'</span>'+esc(x.txt)+'</li>';}).join("")
-          + S.feedNew.map(function(x){return '<li class="new"><span class="when">'+x.when+'</span>'+esc(x.txt)+'</li>';}).join("");
-  if(!S.feedNew.length) all += '<li class="muted">실습 02에서 결정하면 오늘 알림이 여기에 추가됩니다.</li>';
-  $("#feed").innerHTML = all;
-
-  var dash = 'stroke-dasharray="4 4"';
-  $("#route").innerHTML =
-    '<svg viewBox="0 0 320 220" role="img" aria-label="인천, 서울, 부산 이동 경로와 다음 방문 후보 제주, 도고">'
-   +'<g font-family="Noto Sans KR, sans-serif" font-size="12" fill="#1d2129">'
-   +'<path d="M40 50 L95 56 L245 170" fill="none" stroke="#9d836a" stroke-width="2"/>'
-   +'<path d="M95 56 L105 100" fill="none" stroke="#aab0b8" stroke-width="1.5" '+dash+'/>'
-   +'<path d="M245 170 L80 205" fill="none" stroke="#aab0b8" stroke-width="1.5" '+dash+'/>'
-   +'<circle cx="40" cy="50" r="5" fill="#9d836a"/><text x="14" y="36">인천 · 1일차</text>'
-   +'<circle cx="95" cy="56" r="5" fill="#9d836a"/><text x="104" y="52">서울 · 2일차</text>'
-   +'<circle cx="245" cy="170" r="5" fill="#9d836a"/><text x="200" y="196">부산 · 2~3일차</text>'
-   +'<circle cx="105" cy="100" r="4" fill="#fff" stroke="#8a8f98" stroke-width="1.5"/><text x="114" y="104" fill="#8a8f98">도고 (후보)</text>'
-   +'<circle cx="80" cy="205" r="4" fill="#fff" stroke="#8a8f98" stroke-width="1.5"/><text x="20" y="190" fill="#8a8f98">제주 (후보)</text>'
-   +'</g></svg>';
 }
 
 /* ---------- 상황판 ---------- */
@@ -1154,28 +886,14 @@ function approve(id){
   if(S.alerts[id]) return;
   S.alerts[id] = {at:now};
   if(id==="a1"){ r.start += 35; r.end += 35; r.notes.push("지연 반영 · 영접 19:15"); }
-  if(id==="a2"){ r.conf = Math.max(r.conf, now+15); r.notes.push("재확인 → 좌석 확정"); }
-  if(id==="a3"){ r.conf = Math.max(r.conf, now+20); r.notes.push("항공편명 질문 → 답변 받음"); }
-  if(id==="a4"){ r.end = Math.max(now+10, T("17:00")); r.notes.push("조기 복귀 · 만찬 전 휴식"); }
-  if(id==="a5"){ r.conf = now+10; r.notes.push(now < T("18:00") ? "기한 안에 확정 · 예비 차량 대기" : "기한을 넘겨 확정 · 다음엔 18:00 전에"); }
-  if(id==="a6"){ r.conf = Math.max(r.conf, now+15); r.notes.push("꽃 · 케이크 주문 완료"); }
-}
-var playT = null;
-function stopPlay(){ if(playT){ clearInterval(playT); playT = null; } S.play = false; }
-function startPlay(){
-  if(S.now >= 1320) S.now = T("14:20");
-  S.play = true;
-  playT = setInterval(function(){
-    S.now = Math.min(1320, S.now + 5);
-    if(S.now >= 1320) stopPlay();
-    if(S.scene===5) r5(); else if(!S.play) {}
-  }, 650);
+  if(id==="a2"){ r.conf = now; r.notes.push("재확인 → 좌석 확정"); }
+  if(id==="a3"){ r.conf = now; r.notes.push("항공편명 질문 → 답변 받음 · 배차 확정"); }
+  if(id==="a4"){ r.end = Math.max(now+10, T("17:00")); r.notes.push("조기 복귀 17:00 · 만찬 전 휴식"); }
+  if(id==="a5"){ r.conf = now; r.notes.push("기한 안에 확정 · 예비 차량 대기"); }
+  if(id==="a6"){ r.conf = now; r.notes.push("꽃 · 케이크 주문 완료"); }
 }
 function r5(){
   var now = S.now, vis = S.reqs.filter(function(r){ return stageOf(r) >= 0; });
-  $("#clockT").textContent = fmt(now);
-  $("#playBtn").textContent = S.play ? "❚❚ 일시정지" : "▶ 재생";
-  var sl = $("#clock"); if(document.activeElement !== sl) sl.value = now;
 
   // KPI
   var g = {}; vis.forEach(function(r){ g[r.guest] = Math.max(g[r.guest]||0, r.pax); });
@@ -1200,9 +918,8 @@ function r5(){
     kh += '<div class="kcol c'+i+'"><h4>'+name+'<b>'+list.length+'</b></h4><div class="kcards">';
     if(!list.length) kh += '<div class="kempty">없음</div>';
     list.forEach(function(r){
-      var f = flagOf(r), fresh = !S.seen[r.id+":"+i];
-      S.seen[r.id+":"+i] = 1;
-      kh += '<button class="kcard'+(f&&f[0]==="no"?" late":"")+(fresh&&S.play?" fresh":"")+'" data-req="'+r.id+'">'
+      var f = flagOf(r);
+      kh += '<button class="kcard'+(f&&f[0]==="no"?" late":"")+'" data-req="'+r.id+'">'
          + '<div class="kt"><b>'+r.id+'</b><span>'+SVC[r.svc]+'</span></div>'
          + '<div class="kn">'+esc(r.title)+'</div>'
          + '<div class="km">'+esc(r.from)+'<br>'+r.guest+' · '+r.nat+' · '+r.pax+'명</div>'
@@ -1214,27 +931,12 @@ function r5(){
   });
   $("#kanban").innerHTML = kh;
 
-  // Gantt
-  var X0 = T("06:00"), X1 = T("22:00"), span = X1 - X0, pct = function(m){ return Math.max(0, Math.min(100, (m-X0)/span*100)); };
-  var gh = '<div class="gaxis"><span></span><div class="ticks">';
-  for(var h=6; h<=22; h+=2){ gh += '<span style="left:'+pct(h*60)+'%">'+String(h).padStart(2,"0")+'</span>'; }
-  gh += '</div></div>';
-  vis.slice().sort(function(a,b){ return a.start-b.start; }).forEach(function(r){
-    var st = stageOf(r), f = flagOf(r), late = f && f[0]==="no";
-    var bar = r.start >= 1440 ? '<span class="gnext">'+tm(r.start)+' →</span>'
-            : '<span class="gbar st'+st+(late?" late":"")+'" style="left:'+pct(r.start)+'%;width:'+Math.max(2.5, pct(r.end)-pct(r.start))+'%">'+fmt(r.start)+'</span>';
-    gh += '<button class="gr" data-req="'+r.id+'"><span class="gl"><b>'+r.id+'</b>'+SVC[r.svc]+'</span><span class="gtrack">'+bar+'<i class="gnow" style="left:'+pct(now)+'%"></i></span></button>';
-  });
-  gh += '<div class="glegend">'+STAGES.map(function(s,i){ return '<span><i class="st'+i+'"></i>'+s+'</span>'; }).join("")+'<span><i style="background:var(--no)"></i>확인 필요</span></div>';
-  $("#gantt").innerHTML = gh;
-
   // Alerts
-  var next = ALERTS.filter(function(a){ return a.at > now; }).length;
   $("#alertCount").textContent = shown.length ? "· "+shown.length+"건 중 "+pend+"건 대기" : "";
   var ah = "";
   shown.slice().reverse().forEach(function(a){
-    var d = S.alerts[a.id], fresh = !S.seen[a.id]; S.seen[a.id] = 1;
-    ah += '<div class="al'+(d?" done":"")+(fresh&&S.play?" fresh":"")+'"><div class="al-h"><span class="when">'+fmt(a.at)+'</span><b>'+a.req+'</b><b>'+esc(a.title)+'</b></div>'
+    var d = S.alerts[a.id];
+    ah += '<div class="al'+(d?" done":"")+'"><div class="al-h"><span class="when">'+fmt(a.at)+'</span><b>'+a.req+'</b><b>'+esc(a.title)+'</b></div>'
        + '<div class="small muted">'+esc(a.body)+'</div>'
        + '<ul>'+a.sug.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>'
        + (d ? '<span class="pill ok" style="margin-left:0">'+fmt(d.at)+' 담당자 승인 · 처리됨</span>'
@@ -1242,8 +944,6 @@ function r5(){
        + '</div>';
   });
   if(!shown.length) ah += '<p class="muted small">아직 알림이 없습니다.</p>';
-  if(next) ah += '<p class="note">앞으로 '+next+'건이 더 생깁니다. ▶ 재생으로 시간을 흘려 보세요.</p>';
-  else ah += '<p class="note">오늘 생길 알림을 모두 보셨습니다.</p>';
   ah += '<p class="note">AI는 위험을 먼저 알리고 대안을 준비합니다. 결정과 승인은 담당자가 합니다.</p>';
   $("#alerts").innerHTML = ah;
 
@@ -1256,11 +956,6 @@ function r5(){
   vis.forEach(function(r){ md[DEPT[r.dept]] = (md[DEPT[r.dept]]||0)+1; ms[SVC[r.svc]] = (ms[SVC[r.svc]]||0)+1; });
   $("#barsDept").innerHTML = bars(md);
   $("#barsSvc").innerHTML = bars(ms);
-  var sh = "", mx2 = 1;
-  var load = STAFF.map(function(n){ var a=0,d=0; vis.forEach(function(r){ if(r.staff===n){ if(stageOf(r)===4) d++; else a++; } }); mx2 = Math.max(mx2, a+d); return [n,a,d]; });
-  load.forEach(function(x){ sh += '<div class="bar"><span>'+x[0]+'</span><span class="bt"><i style="left:0;width:'+(x[1]/mx2*100)+'%"></i><i class="b2" style="left:'+(x[1]/mx2*100)+'%;width:'+(x[2]/mx2*100)+'%"></i></span><b>'+(x[1]+x[2])+'</b></div>'; });
-  sh += '<div class="glegend"><span><i style="background:var(--bronze)"></i>진행 중</span><span><i style="background:#6f9a7c"></i>완료</span></div>';
-  $("#barsStaff").innerHTML = sh;
 
   // Modal
   $("#modal").innerHTML = S.sel ? modalHtml() : "";
@@ -1284,21 +979,13 @@ function modalHtml(){
     h += '<div class="al'+(d?" done":"")+'"><div class="al-h"><span class="when">'+fmt(a.at)+'</span><b>'+esc(a.title)+'</b></div><ul>'+a.sug.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join("")+'</ul>'
        + (d ? '<span class="pill ok" style="margin-left:0">'+fmt(d.at)+' 담당자 승인 · 처리됨</span>' : '<button class="btn sm" data-approve="'+a.id+'">담당자 승인하고 처리</button>') + '</div>';
   });
-  h += '<div class="row" style="margin-top:12px"><button class="btn sm" data-gocase="'+r.svc+'">이 업무의 절차 배우기 → '+c.name+'</button>'
-     + (r.guest==="G-0417" ? '<button class="btn sm bronze" data-go="2">실습 02에서 직접 해 보기</button>' : '')
+  h += '<div class="row" style="margin-top:12px"><button class="btn sm" data-gocase="'+r.svc+'">업무 절차 보기 → '+c.name+'</button>'
+     + (r.guest==="G-0417" ? '<button class="btn sm bronze" data-go="2">돌발 대응에서 직접 해 보기</button>' : '')
      + '</div><p class="note">교육용 가상 요청입니다. 실제 고객이 아닙니다.</p></div></div></div>';
   return h;
 }
 
 /* ---------- 업무 케이스 ---------- */
-function calcOut(){
-  var hh = HOTELS[S.calc.hotel], b = S.calc.board, arrive = b - 120, leave = arrive - hh[1] - 15, lobby = leave - 15, wake = leave - 60;
-  var rows = [[wake,"모닝콜","출발 60분 전"],[lobby,"로비 대기","짐 · 체크아웃 확인"],[leave,"호텔 출발","이동 "+hh[1]+"분 + 예비 15분"],[arrive,"공항 도착","탑승 2시간 전"],[b,"탑승",""]];
-  var o = '<div class="ctimes">'+rows.map(function(x,i){ return '<div class="'+(i===2?"hl":"")+'"><b>'+fmt((x[0]+1440)%1440)+'</b><span>'+x[1]+(x[2]?" · "+x[2]:"")+'</span></div>'; }).join("")+'</div>';
-  if(leave < T("07:00")) o += '<p class="note" style="color:var(--no)">이른 아침 출발입니다 → 전날 18:00까지 기사 · 예비 차량 확정, 당일 책임자 지정, 전날 밤 확인 연락.</p>';
-  else o += '<p class="note">출발 15분 전 로비 도착 보고가 없으면 예비 차량을 투입합니다.</p>';
-  return o;
-}
 function r6(){
   var cur = S.caseKey;
   $("#caseTiles").innerHTML = CASES.map(function(c){
@@ -1309,12 +996,6 @@ function r6(){
   var stepHtml = function(x, withLane){ return '<div class="step'+(x[1]===2?" ai":"")+'">'+(withLane?'<span class="ml">'+(x[1]===2?'✦ ':'')+LANES[x[1]]+'</span>':'')+esc(x[2])+(x[3]?'<span class="ap">✓ 승인</span>':'')+'</div>'; };
   var h = '<div class="chead"><div><span class="en" style="font-size:11px;color:var(--bronze)">Case · '+c.key+'</span><h3>'+c.icon+' '+c.name+' <span class="small muted" style="font-weight:400">'+c.sub+'</span></h3></div>'
         + '<div class="row"><span class="small muted">상황판에서 보기</span>'+c.ex.map(function(id){ return '<button class="btn sm line" data-seeboard="'+id+'">'+id+'</button>'; }).join("")+'</div></div>';
-  if(c.key==="dep"){
-    h += '<div class="calc"><b>✦ 출국 시각 거꾸로 계산</b> <span class="tag ai">AI 도우미 계산 · 담당자 확인</span>'
-       + '<div class="ctl"><div class="seg" role="group">'+Object.keys(HOTELS).map(function(k){ return '<button data-hotel="'+k+'" class="'+(S.calc.hotel===k?"on":"")+'">'+HOTELS[k][0]+'</button>'; }).join("")+'</div></div>'
-       + '<div class="ctl"><span class="small">탑승 시각 (인천공항)</span><input type="range" id="calcBoard" min="360" max="1380" step="10" value="'+S.calc.board+'" aria-label="탑승 시각"></div>'
-       + '<div id="calcOut">'+calcOut()+'</div></div>';
-  }
   // 데스크톱 표
   h += '<div class="swim"><div class="sh">누가</div>'+PHASES.map(function(p){ return '<div class="sh">'+p+'</div>'; }).join("");
   LANES.forEach(function(l, li){
@@ -1328,30 +1009,23 @@ function r6(){
   h += '<div class="swim-m">'+PHASES.map(function(p, pi){
     return '<div class="mp"><h4>'+(pi+1)+'. '+p+'</h4>'+c.steps.filter(function(x){ return x[0]===pi; }).map(function(x){ return stepHtml(x,true); }).join("")+'</div>';
   }).join("")+'</div>';
-  // 돌발 · 질문
-  h += '<div class="grid g2" style="margin-top:16px"><div class="box"><h3>자주 생기는 돌발과 대응</h3><div class="box-b"><table class="risk">'
-     + c.risks.map(function(x){ return '<tr><th>'+esc(x[0])+'</th><td>'+esc(x[1])+'</td></tr>'; }).join("")+'</table></div></div>'
-     + '<div class="box"><h3>교육 질문 <span class="small muted">눌러서 답 보기</span></h3><div class="box-b">'
-     + c.quiz.map(function(q, qi){ var k = c.key+qi, open = S.quiz[k];
-         return '<div class="quiz"><div class="qq">Q. '+esc(q[0])+'</div>'+(open? '<div class="qa">'+esc(q[1])+'</div>' : '<button class="btn sm line" style="margin-top:8px" data-quiz="'+k+'">답 보기</button>')+'</div>'; }).join("")
-     + '</div></div></div>';
+  // 돌발 대응
+  h += '<div class="box" style="margin-top:16px"><h3>자주 생기는 돌발과 대응</h3><div class="box-b"><table class="risk">'
+     + c.risks.map(function(x){ return '<tr><th>'+esc(x[0])+'</th><td>'+esc(x[1])+'</td></tr>'; }).join("")+'</table></div></div>';
   $("#caseBoard").innerHTML = h;
 }
 function boardClick(t){
-  if(t.id==="playBtn"){ if(S.play) stopPlay(); else startPlay(); r5(); return true; }
-  if(t.id==="clockReset"){ stopPlay(); S.now = T("14:20"); r5(); return true; }
-  if(t.dataset.req){ stopPlay(); S.sel = t.dataset.req; if(S.scene===5) r5(); return true; }
+  if(t.id==="boardReset"){ S.reqs = REQ0.map(function(r){ var o={notes:[]}; for(var k in r) o[k]=r[k]; return o; }); S.alerts = {}; S.sel = null; r5(); return true; }
+  if(t.dataset.req){ S.sel = t.dataset.req; if(S.scene===5) r5(); return true; }
   if(t.dataset.close){ S.sel = null; $("#modal").innerHTML = ""; return true; }
   if(t.dataset.approve){ approve(t.dataset.approve); r5(); return true; }
   if(t.dataset.gocase){ S.caseKey = t.dataset.gocase; go(6); return true; }
   if(t.dataset.case){ S.caseKey = t.dataset.case; r6(); return true; }
-  if(t.dataset.quiz){ S.quiz[t.dataset.quiz] = 1; r6(); return true; }
-  if(t.dataset.hotel){ S.calc.hotel = t.dataset.hotel; r6(); return true; }
-  if(t.dataset.seeboard){ var id = t.dataset.seeboard, r = reqById(id); stopPlay(); if(r && stageOf(r) < 0) S.now = Math.max(S.now, r.recv + 15); go(5); S.sel = id; r5(); return true; }
+  if(t.dataset.seeboard){ var id = t.dataset.seeboard; go(5); S.sel = id; r5(); return true; }
   return false;
 }
 
-function render(){ if(S.scene===1) r1(); else if(S.scene===2) r2(); else if(S.scene===3) r3(); else if(S.scene===5) r5(); else if(S.scene===6) r6(); }
+function render(){ if(S.scene===2) r2(); else if(S.scene===5) r5(); else if(S.scene===6) r6(); }
 
 /* ---------- 이벤트 ---------- */
 document.addEventListener("click", function(e){
@@ -1360,8 +1034,6 @@ document.addEventListener("click", function(e){
   if(boardClick(t)) return;
   if(t.dataset.s) return go(+t.dataset.s);
   if(t.dataset.go) return go(+t.dataset.go);
-  if(t.dataset.viewer){ S.viewer = t.dataset.viewer; return render(); }
-  if(t.dataset.sens){ S.sens[S.viewer] = t.dataset.sens==="req" ? "req" : "open"; return render(); }
   if(t.dataset.delay){
     S.delay = +t.dataset.delay;
     if(S.phase==="options"){ S.pick = recommend(S.delay); S.costOk=false; }
@@ -1374,19 +1046,16 @@ document.addEventListener("click", function(e){
   if(t.id==="secOk"){ S.costOk = true; S.phase = "options"; saveDraft(); return runExec(); }
   if(t.id==="approve"){ saveDraft(); return runExec(); }
   if(t.id==="addMem"){ S.memAdded = true; return render(); }
-  if(t.id==="redo"){ S.phase="idle"; S.pick=null; S.done=null; S.exec=[]; S.costOk=false; S.memAdded=false; S.feedNew=[]; S.drafts={}; return render(); }
-  if(t.dataset.dept){ S.dept = t.dataset.dept; return render(); }
-  if(t.id==="resetAll"){ stopPlay(); fresh(); return go(5); }
+  if(t.id==="redo"){ S.phase="idle"; S.pick=null; S.done=null; S.exec=[]; S.costOk=false; S.memAdded=false; S.drafts={}; return render(); }
+  if(t.id==="resetAll"){ fresh(); return go(5); }
 });
 function saveDraft(){ var ta = $("#draft"); if(ta && S.drafts && !ta.readOnly) S.drafts[S.dtab] = ta.value; }
 document.addEventListener("input", function(e){
   if(e.target.id==="draft") S.drafts[S.dtab] = e.target.value;
-  if(e.target.id==="clock"){ S.now = +e.target.value; r5(); }
-  if(e.target.id==="calcBoard"){ S.calc.board = +e.target.value; var c=$("#calcOut"); if(c) c.innerHTML = calcOut(); }
 });
 document.addEventListener("keydown", function(e){ if(e.key==="Escape" && S.sel){ S.sel=null; $("#modal").innerHTML=""; } });
 
-var m = /^#s([1-6])$/.exec(location.hash);
+var m = /^#s([256])$/.exec(location.hash);
 go(m ? +m[1] : 5, true);
 })();
 </script>
