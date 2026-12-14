@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>그룹 VIP 의전 시연 · 고객 한 분을 끝까지 모시는 장면</title>
+<meta name="description" content="고객 기억 카드 · 돌발 상황 대응 · 그룹 연계. 투어 전담팀 업무 화면 시연용 예시(가상 인물).">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="그룹 VIP 의전 시연 — 고객 한 분을 처음부터 끝까지">
+<meta property="og:description" content="고객 기억 카드 · 돌발 상황 대응 · 그룹 연계 (시연용 예시, 가상 인물)">
+<meta property="og:image" content="__OG_IMAGE__">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#15181f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#15181f; --navy2:#1f232c; --ink:#1d2129; --muted:#666b75; --line:#e2ded8; --soft:#f6f4f1;
+  --bronze:#9d836a; --bronze-l:#b39e8a; --bronze-bg:#f4efe9;
+  --ok:#3f7354; --ok-bg:#eaf2ec; --warn:#a85a24; --warn-bg:#fbf0e6; --no:#9a3b3b; --no-bg:#f8eaea;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;cursor:pointer}
+.en{font-family:Roboto,"Noto Sans KR",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* header */
+.top{background:var(--navy);color:#fff;border-bottom:1px solid #2b303b}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{display:flex;flex-direction:column;line-height:1.25}
+.brand .en{font-size:12px;color:var(--bronze-l)}
+.brand b{font-size:16px;font-weight:500}
+.demo-badge{border:1px solid var(--bronze);color:#e9dfd3;font-size:13px;padding:4px 10px;white-space:nowrap}
+
+.hero{background:var(--navy);color:#fff;padding:28px 0 26px}
+.hero .en{font-size:12px;color:var(--bronze-l)}
+.hero h1{font-size:28px;line-height:1.35;margin:8px 0 10px;font-weight:700}
+.hero p{margin:0;color:#c9ccd3;max-width:760px}
+.guest-strip{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.guest-strip span{border:1px solid #3a404c;padding:5px 10px;font-size:14px;color:#dfe1e6}
+.guest-strip span b{color:#fff;font-weight:500}
+
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;background:none;border:0;border-bottom:3px solid transparent;padding:14px 14px 11px;text-align:left;color:var(--muted);min-width:150px}
+.tab .en{display:block;font-size:11px;color:var(--bronze)}
+.tab b{font-weight:500;font-size:15px}
+.tab.on{color:var(--ink);border-bottom-color:var(--bronze)}
+.tab.on b{font-weight:700}
+
+/* scene */
+.scene{display:none;padding:26px 0 40px}
+.scene.on{display:block}
+.scene-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:16px}
+.scene-head .en{font-size:12px;color:var(--bronze)}
+.scene-head h2{margin:4px 0 0;font-size:24px;line-height:1.35}
+.lead{margin:6px 0 0;color:var(--muted);max-width:780px}
+.legend{display:flex;gap:6px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12.5px;line-height:1.4;padding:3px 8px;border:1px solid;white-space:nowrap;vertical-align:middle}
+.tag.live{border-color:var(--ok);color:var(--ok);background:var(--ok-bg)}
+.tag.later{border-color:#9aa0aa;color:#5c626c;background:#f3f4f6;border-style:dashed}
+.tag.ai{border-color:var(--bronze);color:#7a6450;background:var(--bronze-bg)}
+.tag.lock{border-color:var(--no);color:var(--no);background:var(--no-bg)}
+
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}
+.g-side{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.box{border:1px solid var(--line);background:#fff}
+.box>h3,.box-h{margin:0;padding:12px 16px;border-bottom:1px solid var(--line);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.box-b{padding:14px 16px}
+.box.dark{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+.box.dark>h3{border-color:#343a46}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+
+/* buttons */
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 16px;font-size:15px;font-weight:500}
+.btn:hover{background:#000}
+.btn.line{background:#fff;color:var(--ink)}
+.btn.line:hover{background:var(--soft)}
+.btn.bronze{background:var(--bronze);border-color:var(--bronze)}
+.btn.bronze:hover{background:#8a725b}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sm{padding:6px 10px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button{background:#fff;border:0;border-right:1px solid var(--ink);padding:8px 14px;font-size:15px;color:var(--ink)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button:disabled{cursor:not-allowed;opacity:.55}
+.next-row{display:flex;justify-content:space-between;gap:10px;margin-top:26px;border-top:1px solid var(--line);padding-top:16px;flex-wrap:wrap}
+
+/* scene 1 */
+.profile{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line)}
+.profile div{padding:10px 14px;border-right:1px solid var(--line)}
+.profile div:last-child{border-right:0}
+.profile small{display:block;color:var(--muted);font-size:13px}
+.profile b{font-weight:500}
+.viewer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.handover{border-left:3px solid var(--bronze);background:var(--bronze-bg);padding:12px 14px;margin-bottom:16px}
+.handover ol{margin:6px 0 0;padding-left:20px}
+.mem{list-style:none;margin:0;padding:0}
+.mem li{padding:11px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:10px}
+.mem li:last-child{border-bottom:0}
+.mem .cat{font-size:13px;color:#7a6450;border:1px solid var(--bronze-l);text-align:center;padding:2px 0;height:fit-content}
+.mem .src{display:block;font-size:13px;color:var(--muted)}
+.mem li.new{background:#fffaf2;margin:0 -16px;padding-left:16px;padding-right:16px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{position:relative;padding:0 0 14px 22px}
+.tl li:before{content:"";position:absolute;left:5px;top:8px;width:9px;height:9px;border:2px solid var(--bronze);background:#fff}
+.tl li:after{content:"";position:absolute;left:10px;top:20px;bottom:0;border-left:1px solid var(--line)}
+.tl li:last-child:after{display:none}
+.tl li.new:before{background:var(--bronze)}
+.tl .when{font-size:13px;color:var(--muted)}
+.sens{border:1px dashed var(--no);background:#fffafa;padding:14px 16px}
+.sens .lockline{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #f0dede}
+.sens .lockline:last-of-type{border-bottom:0}
+.blur{filter:blur(5px);user-select:none}
+
+/* scene 2 */
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sched li:last-child{border-bottom:0}
+.sched .t{font-family:Roboto,sans-serif;font-weight:500}
+.sched .t s{color:#a3a7ae;font-weight:400;display:block;font-size:13px}
+.sched .t em{font-style:normal;color:var(--warn)}
+.sched li.now{background:var(--warn-bg);margin:0 -16px;padding-left:16px;padding-right:16px}
+.sched li.done .t,.sched li.done .d{color:#9a9ea6}
+.pill{font-size:12.5px;padding:2px 7px;border:1px solid;margin-left:4px;white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-bg)}
+.pill.warn{color:var(--warn);border-color:var(--warn);background:var(--warn-bg)}
+.pill.no{color:var(--no);border-color:var(--no);background:var(--no-bg)}
+.pill.wait{color:#5c626c;border-color:#aab0b8;background:#f3f4f6}
+.alert{border:1px solid var(--warn);background:var(--warn-bg);padding:14px 16px}
+.alert h4{margin:0 0 4px;font-size:17px;color:var(--warn)}
+.think{list-style:none;margin:12px 0 0;padding:0}
+.think li{padding:5px 0;color:var(--muted);font-size:15px}
+.think li.on{color:var(--ink)}
+.think li.on:before{content:"✓ ";color:var(--ok);font-weight:700}
+.think li.run:before{content:"… ";color:var(--bronze)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.opt{border:1px solid var(--line);background:#fff;text-align:left;padding:0;display:flex;flex-direction:column;color:var(--ink)}
+.opt .oh{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:6px;align-items:center}
+.opt .oh b{font-size:16px}
+.opt .ob{padding:10px 14px;font-size:14.5px;flex:1}
+.opt .ob ul{margin:4px 0 8px;padding-left:18px}
+.opt .ob h5{margin:8px 0 2px;font-size:13px;color:var(--muted);font-weight:500}
+.opt.rec{border-color:var(--bronze)}
+.opt.rec .oh{background:var(--bronze-bg)}
+.opt.sel{outline:3px solid var(--ink);outline-offset:-1px}
+.opt.off{opacity:.55;cursor:not-allowed}
+.opt .of{padding:10px 14px;border-top:1px solid var(--line);font-size:14px}
+.why{display:inline-block;font-size:13px;background:var(--bronze-bg);color:#6e5945;padding:2px 7px;margin:2px 4px 2px 0;border:1px solid #e6dccf}
+.drafts .dtabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.drafts .dtabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 12px;font-size:14.5px;color:var(--muted)}
+.drafts .dtabs button.on{color:var(--ink);border-bottom-color:var(--bronze);font-weight:700}
+.drafts textarea{width:100%;min-height:190px;border:0;padding:14px 16px;font:inherit;font-size:15px;line-height:1.65;resize:vertical;color:var(--ink);background:#fff}
+.drafts textarea:focus{outline:2px solid var(--bronze-l);outline-offset:-2px}
+.approve{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:var(--soft)}
+.exec{list-style:none;margin:0;padding:0}
+.exec li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.exec li:last-child{border-bottom:0}
+.result{border:1px solid var(--ok);background:var(--ok-bg);padding:14px 16px}
+.result h4{margin:0 0 4px;color:var(--ok);font-size:17px}
+
+/* scene 3 */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid var(--line)}
+.node{padding:12px 12px 14px;border-right:1px solid var(--line);position:relative;background:#fff}
+.node:last-child{border-right:0}
+.node .step{font-size:11px;color:var(--bronze)}
+.node h4{margin:2px 0 4px;font-size:15.5px;line-height:1.35}
+.node .who{font-size:13px;color:var(--muted)}
+.node .job{font-size:14px;margin:6px 0}
+.node .upd{font-size:13px;background:#fffaf2;border-left:2px solid var(--bronze);padding:4px 6px;margin-top:6px}
+.node.wait{background:#fafafa}
+.node.wait h4,.node.wait .job{color:#8a8f98}
+.node:not(:last-child):after{content:"›";position:absolute;right:-8px;top:12px;width:16px;height:16px;line-height:14px;text-align:center;background:#fff;border:1px solid var(--line);color:var(--bronze);font-size:13px;z-index:1}
+.roles{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.roles button{background:#fff;border:1px solid #bfc3ca;padding:7px 12px;font-size:14.5px;color:var(--ink)}
+.roles button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.vt{width:100%;border-collapse:collapse;font-size:15px}
+.vt th,.vt td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.vt th{width:30%;font-weight:500;color:var(--muted);font-size:14px}
+.vt td.locked{color:#9a9ea6}
+.feed{list-style:none;margin:0;padding:0;font-size:14.5px}
+.feed li{padding:8px 0;border-bottom:1px solid var(--line)}
+.feed li:last-child{border-bottom:0}
+.feed .when{font-size:13px;color:var(--muted);margin-right:6px;font-family:Roboto,sans-serif}
+.feed li.new{background:#fffaf2}
+.route svg{width:100%;height:auto;display:block}
+
+/* scene 4 */
+.cmp{width:100%;border-collapse:collapse}
+.cmp th,.cmp td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+.cmp th{background:var(--soft);font-weight:700;width:33%}
+.cmp ul{margin:0;padding-left:18px}
+.princ{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.princ div{border-top:2px solid var(--bronze);padding:12px 2px 0}
+.princ b{display:block;font-size:16px;margin-bottom:4px}
+
+footer{background:var(--navy);color:#a9adb6;font-size:13.5px;padding:20px 0 calc(20px + env(safe-area-inset-bottom))}
+footer b{color:#e3d8cb;font-weight:500}
+
+@media (max-width:900px){
+  .flow{grid-template-columns:1fr}
+  .node{border-right:0;border-bottom:1px solid var(--line)}
+  .node:last-child{border-bottom:0}
+  .node:not(:last-child):after{content:"⌄";right:auto;left:14px;top:auto;bottom:-9px;line-height:11px}
+  .opts{grid-template-columns:1fr}
+  .princ{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .hero h1{font-size:23px}
+  .scene-head h2{font-size:21px}
+  .g2,.g-side{grid-template-columns:1fr}
+  .profile{grid-template-columns:1fr 1fr}
+  .profile div:nth-child(2){border-right:0}
+  .profile div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .tab{min-width:auto;padding:12px 12px 9px}
+  .tab b{font-size:14.5px}
+  .demo-badge{font-size:12px;padding:3px 7px}
+  .cmp th{width:auto}
+  .princ{grid-template-columns:1fr}
+  .sched li{grid-template-columns:78px 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="en">Paradise Tour</span><b>그룹 VIP 의전 · 업무 화면 시연</b></div>
+    <span class="demo-badge">시연용 예시 · 가상 인물</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="en">Group VIP Protocol — Prototype</div>
+    <h1>고객 한 분을 처음부터 끝까지<br>모시는 장면</h1>
+    <p>투어 전담팀이 쓸 업무 화면을 가상의 게스트 한 분으로 보여드립니다. 세 장면은 이어져 있어, 2장면에서 담당자가 결정한 내용이 1·3장면에 그대로 남습니다. 직접 눌러 보실 수 있습니다.</p>
+    <div class="guest-strip">
+      <span>게스트 <b>A 회장님</b> (가상)</span>
+      <span>고객 코드 <b>PG-0417</b></span>
+      <span>일본 제조기업 · 그룹 게스트</span>
+      <span>2박 3일 · 동반 2명</span>
+      <span>의뢰 <b>비서실</b> → 전담 <b>투어</b></span>
+    </div>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="장면 선택">
+  <div class="wrap" id="tabs">
+    <button class="tab" data-s="1"><span class="en">Scene 01</span><b>고객 기억 카드</b></button>
+    <button class="tab" data-s="2"><span class="en">Scene 02</span><b>돌발 상황 대응</b></button>
+    <button class="tab" data-s="3"><span class="en">Scene 03</span><b>그룹 연계 현황</b></button>
+    <button class="tab" data-s="4"><span class="en">Summary</span><b>지금 되는 것</b></button>
+  </div>
+</nav>
+
+<main>
+  <!-- SCENE 1 -->
+  <section class="scene" id="s1">
+    <div class="wrap">
+      <div class="scene-head">
+        <div>
+          <div class="en">Scene 01 · Guest Memory</div>
+          <h2>고객 기억 카드 — 담당자가 바뀌어도 이어집니다</h2>
+          <p class="lead">지난 방문의 요청과 변경 내역이 개인 수첩이나 메신저가 아니라 회사의 카드에 남습니다. 다시 오시면 누가 맡아도 같은 기준으로 모십니다.</p>
+        </div>
+        <div class="legend"><span class="tag live">시제품에서 작동</span><span class="tag later">시범 운영 때 연결</span></div>
+      </div>
+      <div id="s1body"></div>
+      <div class="next-row"><span></span><button class="btn" data-go="2">다음 장면: 돌발 상황 대응 →</button></div>
+    </div>
+  </section>
+
+  <!-- SCENE 2 -->
+  <section class="scene" id="s2">
+    <div class="wrap">
+      <div class="scene-head">
+        <div>
+          <div class="en">Scene 02 · Live Change</div>
+          <h2>면담이 길어지면 — AI가 대안을 내고, 담당자가 결정합니다</h2>
+          <p class="lead">비서실이 식당과 기사에게 각각 연락하지 않아도 됩니다. 전담자가 대안을 고르고 승인하면 연락이 나가고, 비서실은 결과 보고 한 건만 받습니다.</p>
+        </div>
+        <div class="legend"><span class="tag live">시제품에서 작동</span><span class="tag ai">AI 초안 · 담당자 확인</span></div>
+      </div>
+      <div class="grid g-side">
+        <div class="box">
+          <h3>2일차 일정 · 서울 <span class="small muted" id="schedNote">현재 12:30 기준</span></h3>
+          <div class="box-b"><ul class="sched" id="sched"></ul>
+            <p class="note">고정 조건: 김포공항 출발 17:20 (고객 요청: 탑승 1시간 전 도착)</p>
+          </div>
+        </div>
+        <div id="s2panel"></div>
+      </div>
+      <div id="s2opts"></div>
+      <div id="s2decide"></div>
+      <div class="next-row"><button class="btn line" data-go="1">← 고객 기억 카드</button><button class="btn" data-go="3">다음 장면: 그룹 연계 현황 →</button></div>
+    </div>
+  </section>
+
+  <!-- SCENE 3 -->
+  <section class="scene" id="s3">
+    <div class="wrap">
+      <div class="scene-head">
+        <div>
+          <div class="en">Scene 03 · Group Network</div>
+          <h2>그룹 연계 현황 — 누가 맡았고 무엇이 승인됐는지</h2>
+          <p class="lead">같은 게스트의 일정이 비서실에서 투어, 각 사업장으로 이어집니다. 각 부서는 자기 일에 필요한, 승인된 정보만 봅니다.</p>
+        </div>
+        <div class="legend"><span class="tag live">시제품에서 작동</span><span class="tag later">시범 운영 때 연결</span></div>
+      </div>
+      <div class="flow" id="flow"></div>
+      <div class="grid g-side" style="margin-top:16px">
+        <div class="box">
+          <h3>부서별로 보이는 화면 <span class="tag live">눌러 보세요</span></h3>
+          <div class="box-b">
+            <div class="roles" id="roles"></div>
+            <table class="vt" id="vt"></table>
+            <p class="note" id="vtNote"></p>
+          </div>
+        </div>
+        <div class="grid" style="align-content:start">
+          <div class="box">
+            <h3>알림 · 승인 기록</h3>
+            <div class="box-b"><ul class="feed" id="feed"></ul></div>
+          </div>
+          <div class="box route">
+            <h3>이동 경로 <span class="small muted">단순 경로도</span></h3>
+            <div class="box-b" id="route"></div>
+          </div>
+        </div>
+      </div>
+      <div class="next-row"><button class="btn line" data-go="2">← 돌발 상황 대응</button><button class="btn" data-go="4">정리: 지금 되는 것 →</button></div>
+    </div>
+  </section>
+
+  <!-- SCENE 4 -->
+  <section class="scene" id="s4">
+    <div class="wrap">
+      <div class="scene-head">
+        <div>
+          <div class="en">Summary · Now and Next</div>
+          <h2>지금 되는 것과 앞으로 할 것</h2>
+          <p class="lead">과장 없이 구분해 둡니다. 이 시제품은 화면 흐름과 판단 절차를 보여드리기 위한 것이며, 실제 예약·발송은 하지 않습니다.</p>
+        </div>
+      </div>
+      <table class="cmp">
+        <tr><th><span class="tag live">시제품에서 작동</span><br>이 화면에서 직접 확인 가능</th>
+          <td><ul>
+            <li>고객 기억 카드 · 담당자 교대 시 오늘 챙길 일 정리</li>
+            <li>지연 시간에 따른 일정 다시 계산 (식당 마감, 공항 출발 시각 반영)</li>
+            <li>대안 3가지 비교와 추천 근거 표시</li>
+            <li>추가 비용 승인 기준에 따른 승인 절차 (예시 한도)</li>
+            <li>부서별 열람 범위 제한 · 민감 정보 열람 승인</li>
+          </ul></td></tr>
+        <tr><th><span class="tag later">시범 운영 때 연결</span><br>그룹 협의·보안 검토 후</th>
+          <td><ul>
+            <li>식당·기사·사업장 실제 연락 (메일·메신저) — 담당자 확인 후 발송</li>
+            <li>AI 문안 작성 — 사내 승인된 AI 환경에서, 고객을 알아볼 수 없게 처리한 뒤</li>
+            <li>비서실·카지노·호텔과 합의한 정보 공유 기준 반영</li>
+            <li>열람·변경 기록의 보관과 정기 보고</li>
+          </ul></td></tr>
+        <tr><th>하지 않는 것</th>
+          <td><ul>
+            <li>AI가 혼자 결정하거나 발송하지 않습니다</li>
+            <li>고객 실명·건강 정보는 AI에 보내지 않습니다</li>
+            <li>여권·카드 번호는 받지 않습니다</li>
+          </ul></td></tr>
+      </table>
+      <h3 style="margin:28px 0 12px;font-size:18px">이 화면이 지키는 원칙</h3>
+      <div class="princ">
+        <div><b>사람이 결정합니다</b><span class="muted small">AI는 대안과 문안 초안까지. 승인은 전담자, 한도를 넘는 비용은 비서실.</span></div>
+        <div><b>필요한 정보만 봅니다</b><span class="muted small">사업장은 자기 구간만, 민감 정보는 승인된 사람만 열람합니다.</span></div>
+        <div><b>기록은 회사에 남습니다</b><span class="muted small">담당자가 바뀌어도 다음 방문에 그대로 이어집니다.</span></div>
+        <div><b>연락은 한 창구로</b><span class="muted small">비서실은 식당·기사에 따로 연락하지 않고 결과 보고만 받습니다.</span></div>
+      </div>
+      <div class="next-row"><button class="btn line" data-go="3">← 그룹 연계 현황</button><button class="btn bronze" id="resetAll">처음부터 다시 보기</button></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>시연용 예시</b> — 등장하는 게스트·담당자·식당·일정·금액은 모두 가상입니다. 사업장 이름만 실제 그룹 이름을 썼습니다. 이 화면은 실제로 예약하거나 연락하지 않으며, 입력한 내용은 저장되지 않습니다.<br>
+    <span class="en" style="font-size:11px;color:#7f8590">Paradise Tour · Sales Team · Prototype 2026.12</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var $ = function(s){ return document.querySelector(s); };
+var esc = function(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); };
+var fmt = function(m){ return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); };
+var ceil10 = function(m){ return Math.ceil(m/10)*10; };
+var won = function(n){ return n.toLocaleString("ko-KR")+"원"; };
+
+/* ---------- 고정 조건 (가상) ---------- */
+var P = { meetEnd0:750 /*12:30*/, lunch0:780 /*13:00*/, lunchDur:90, lounge0:900 /*15:00*/, loungeDur:90,
+          depart:1040 /*17:20*/, lastOrder:840 /*14:00*/, spouseLate:810 /*13:30*/, limit:300000 };
+
+var MEM0 = [
+  {cat:"식사", txt:"조용한 개별 룸을 선호하시고, 식사는 90분 정도 여유 있게 드십니다.", src:"2025.10 방문 · 비서실 전달"},
+  {cat:"식당", txt:"지난번 한식당(가상)을 다시 가고 싶다고 하셨습니다.", src:"2026.04 방문 · 전담자 메모"},
+  {cat:"동반", txt:"배우자분은 점심이 늦어지는 것을 불편해하십니다 (13:30 이후).", src:"2026.04 방문 · 가이드 메모"},
+  {cat:"차량", txt:"뒷좌석 온도는 낮게, 생수는 상온으로 준비합니다.", src:"2025.10 방문 · 기사 메모"},
+  {cat:"공항", txt:"탑승 1시간 전에 공항에 도착하기를 원하십니다.", src:"2026.04 방문 · 수행 비서 요청"},
+  {cat:"선물", txt:"지난번 선물: 전통 다과 세트. 같은 품목은 피합니다.", src:"2026.04 방문 · 비서실 승인"}
+];
+var HIST0 = [
+  {when:"2026.04 · 2회차 방문", txt:"면담 30분 지연 → 오찬 시간 조정, 비서실 결과 보고", who:"전담 김 매니저"},
+  {when:"2026.04 · 2회차 방문", txt:"출국일 항공편 변경(1편 앞당김) → 체크아웃·배차 조정", who:"대체 이 매니저"},
+  {when:"2025.10 · 1회차 방문", txt:"배우자분 일정 분리 요청 → 갤러리 관람 + 가이드 동행 추가", who:"전담 김 매니저"}
+];
+
+var S;
+function fresh(){
+  S = { scene:1, viewer:"main", sens:{main:"locked", sub:"locked"}, delay:40, phase:"idle", step:0, pick:null,
+        dtab:"sec", drafts:{}, costOk:false, exec:[], done:null, memAdded:false, dept:"tour", feedNew:[] };
+}
+fresh();
+
+/* ---------- 계산 ---------- */
+function plan(kind, d){
+  var meetEnd = P.meetEnd0 + d, o = {kind:kind, d:d, meetEnd:meetEnd, feasible:true, risks:[], why:[], cost:0, costNote:"", contacts:[]};
+  if(kind==="A"||kind==="B"){
+    o.lunch = Math.max(P.lunch0, ceil10(meetEnd+30));
+    o.place = "같은 한식당 · 개별 룸 유지";
+    if(o.lunch > P.lastOrder){ o.feasible=false; o.off="식당 마지막 주문(14:00)이 지나 같은 식당에서는 어렵습니다."; }
+    else if(o.lunch === P.lastOrder){ o.risks.push("마지막 주문 시각(14:00)과 같아 식당 확인이 필요합니다."); }
+    o.why.push("식사 90분 유지 (2025.10)","지정 식당 재방문 (2026.04)");
+  } else {
+    o.lunch = Math.max(P.lunch0, ceil10(meetEnd+15));
+    o.place = "면담 장소 인근 호텔 식당 · 개별 룸 (가상)";
+    o.cost = 350000; o.costNote = "기존 식당 당일 취소 수수료";
+    o.risks.push("지정 식당을 다시 가고 싶다는 요청(2026.04)과 맞지 않습니다.");
+    o.why.push("이동 5분으로 단축","식사 90분 유지 (2025.10)");
+  }
+  if(kind==="B"){ o.cost = 150000; o.costNote = "예비 차량 2시간"; o.why.push("배우자분 늦은 점심 불편 (2026.04)"); }
+  if(kind==="C" && o.lunch > P.spouseLate){ o.spouseTea = true; o.why.push("배우자분 늦은 점심 불편 (2026.04)"); }
+  if(kind==="A" && o.lunch > P.spouseLate){ o.risks.push("배우자분 점심이 "+fmt(o.lunch)+"로 늦어집니다 (2026.04 메모)."); }
+  o.lunchEnd = o.lunch + P.lunchDur;
+  o.loungeStart = o.lunchEnd + 30;
+  o.loungeEnd = Math.min(o.loungeStart + P.loungeDur, P.depart);
+  o.loungeMin = o.loungeEnd - o.loungeStart;
+  if(o.feasible && o.loungeMin < P.loungeDur){ o.risks.push("워커힐 라운지 방문이 "+o.loungeMin+"분으로 줄어듭니다 (공항 출발 17:20 고정)."); }
+  if(o.feasible && o.loungeMin < 40){ o.feasible=false; o.off="공항 출발 전 라운지 방문 시간이 부족합니다."; }
+  o.why.push("공항 출발 17:20 고정 (2026.04)");
+  // 연락할 곳
+  if(kind==="C"){ o.contacts.push(["기존 한식당","예약 취소 (당일 수수료)"],["인근 호텔 식당","개별 룸 "+fmt(o.lunch)+" 예약"]); }
+  else { o.contacts.push(["한식당","오찬 "+fmt(P.lunch0)+" → "+fmt(o.lunch)+" 변경"]); }
+  o.contacts.push(["기사 (차량 1)","면담 종료 "+fmt(meetEnd)+" 본사 정문 대기"]);
+  if(kind==="B"){ o.contacts.push(["예비 차량 2","12:40 갤러리 앞 → 식당 (배우자분)"],["가이드","배우자분 먼저 식당 안내"]); }
+  if(kind==="C" && o.spouseTea){ o.contacts.push(["가이드","배우자분 갤러리 카페 다과 먼저 안내"]); }
+  o.contacts.push(["워커힐 VIP 라운지","방문 "+fmt(P.lounge0)+" → "+fmt(o.loungeStart)+(o.loungeMin<P.loungeDur?" ("+o.loungeMin+"분)":"")]);
+  o.contacts.push(["수행 비서","변경 일정 안내 (일본어)"],["비서실","결과 보고 1건"]);
+  o.needSec = o.cost > P.limit;
+  return o;
+}
+function recommend(d){
+  var a = plan("A",d);
+  if(!a.feasible) return "C";
+  return a.lunch > P.spouseLate ? "B" : "A";
+}
+var NAMES = {A:"오찬 시간만 늦추기", B:"배우자분 먼저 식당으로 + 오찬 늦추기", C:"오찬 장소를 면담 장소 근처로"};
+
+/* ---------- 문안 초안 ---------- */
+function drafts(o){
+  var d = o.d, lounge = fmt(o.loungeStart)+(o.loungeMin<P.loungeDur?" ("+o.loungeMin+"분으로 단축)":" (90분 유지)");
+  var sec = "[게스트 PG-0417 일정 변경 보고]\n면담이 약 "+d+"분 길어져 이후 일정을 아래와 같이 조정했습니다.\n\n"
+    + (o.kind==="C" ? "· 오찬: "+fmt(P.lunch0)+" 한식당 → "+fmt(o.lunch)+" 면담 장소 인근 호텔 식당(개별 룸)\n"
+                    : "· 오찬: "+fmt(P.lunch0)+" → "+fmt(o.lunch)+" (같은 식당, 개별 룸 유지)\n")
+    + (o.kind==="B" ? "· 배우자분: 12:40 예비 차량으로 먼저 식당에 모시고 다과를 준비합니다\n" : "")
+    + (o.spouseTea ? "· 배우자분: 가이드가 갤러리 카페에서 가벼운 다과를 먼저 권해 드립니다\n" : "")
+    + "· 워커힐 VIP 라운지: "+fmt(P.lounge0)+" → "+lounge+"\n"
+    + "· 김포공항 출발 17:20은 변동 없습니다.\n\n"
+    + "추가 비용: "+(o.cost? won(o.cost)+" ("+o.costNote+")" : "없음")
+    + (o.cost? (o.needSec? "\n※ 투어 승인 한도(30만 원)를 넘어 비서실 승인을 요청드립니다." : " — 투어 승인 한도 내") : "")
+    + "\n\n투어 전담팀 김 매니저 드림";
+  var rest = o.kind==="C"
+    ? "[예약 요청] 오늘 "+fmt(o.lunch)+" 개별 룸, 3명 (예약명 PG-0417)\n면담 후 바로 이동하시는 일정이라 착석 즉시 식사가 시작될 수 있도록 부탁드립니다.\n식사 제한 사항은 승인된 범위에서 별도로 전달드리겠습니다.\n\n※ 기존 한식당에는 취소와 사정을 정중히 전하고 다음 방문 예약을 약속합니다."
+    : "[예약 변경] 오늘 13:00 개별 룸, 3명 (예약명 PG-0417)\n시간을 "+fmt(o.lunch)+"으로 변경 부탁드립니다. 개별 룸은 그대로 유지해 주세요.\n"
+      + (o.kind==="B" ? "동반 1분은 12:50쯤 먼저 도착하십니다. 따뜻한 차와 가벼운 다과를 먼저 내어 주세요.\n" : "")
+      + "식사 제한 사항은 지난번 전달드린 내용과 같습니다.";
+  var drv = "[인계 카드 갱신 · 차량 1]\n가장 중요한 것: 면담 종료 "+fmt(o.meetEnd)+" 예정, 본사 정문에서 대기\n\n"
+    + "· "+fmt(o.meetEnd+5)+" 출발 → "+(o.kind==="C"?"인근 호텔 식당 (5분)":"한식당 (20분)")+"\n"
+    + "· "+fmt(o.lunchEnd)+" 식당 출발 → 워커힐 (30분)\n"
+    + "· 17:20 워커힐 출발 → 김포공항 (변동 없음)\n"
+    + "· 뒷좌석 온도 낮게, 생수 상온"
+    + (o.kind==="B" ? "\n\n[예비 차량 2] 12:40 갤러리 앞 → 한식당. 배우자분과 가이드 1명." : "");
+  var t = function(m){ var h=Math.floor(m/60), mm=m%60; return h+"時"+(mm? mm+"分":""); };
+  var jp = (o.kind==="C"
+      ? "本日のご昼食は、ご面談の延長に伴い、面談会場近くのホテル内レストラン（個室）に変更いたしました。"+t(o.lunch)+"からのご案内です。"
+      : "本日のご昼食は、ご面談の延長に伴い"+t(o.lunch)+"からに変更いたしました。")
+    + (o.kind==="B" ? "奥様は12時40分にお車で先にレストランへご案内いたします。" : "")
+    + (o.spouseTea ? "奥様には、ギャラリーのカフェにて軽いお茶菓子を先にご用意いたします。" : "")
+    + "ウォーカーヒルのVIPラウンジは"+t(o.loungeStart)+"からのご案内となります。金浦空港への出発（17時20分）に変更はございません。";
+  var ko = "(한국어 확인용) 오찬 "+fmt(o.lunch)+(o.kind==="C"?" · 인근 호텔 식당":"")+(o.kind==="B"?" · 배우자분 12:40 먼저 이동":"")+" · 워커힐 라운지 "+fmt(o.loungeStart)+" · 김포 출발 17:20 변동 없음";
+  return {sec:sec, rest:rest, drv:drv, jp:jp+"\n\n"+ko};
+}
+var DTABS = [["sec","비서실 보고"],["rest","식당"],["drv","기사 인계 카드"],["jp","고객 안내 (日本語)"]];
+
+/* ---------- 장면 전환 ---------- */
+function go(n, noScroll){
+  S.scene = n;
+  document.querySelectorAll(".tab").forEach(function(b){ b.classList.toggle("on", +b.dataset.s===n); });
+  document.querySelectorAll(".scene").forEach(function(s){ s.classList.toggle("on", s.id==="s"+n); });
+  if(location.hash !== "#s"+n) history.replaceState(null,"","#s"+n);
+  render();
+  if(!noScroll){ var y = document.querySelector(".tabs").offsetTop; window.scrollTo({top:y, behavior:"smooth"}); }
+}
+
+/* ---------- SCENE 1 ---------- */
+function r1(){
+  var v = S.viewer, sens = S.sens[v], done = S.done;
+  var mem = MEM0.slice();
+  if(S.memAdded && done){ mem.unshift({cat:"일정", txt:done.memo, src:"오늘 · 전담자 확인 후 추가", isNew:true}); }
+  var hist = HIST0.slice();
+  if(done){ hist.unshift({when:"오늘 · 3회차 방문", txt:done.histTxt, who:"전담 김 매니저 · 비서실 보고 완료", isNew:true}); }
+
+  var h = '';
+  h += '<div class="profile">'
+     + '<div><small>게스트</small><b>A 회장님 (가상)</b></div>'
+     + '<div><small>고객 코드 · 구분</small><b>PG-0417 · 그룹 게스트</b></div>'
+     + '<div><small>이번 방문</small><b>3회째 · 2박 3일 · 동반 2명</b></div>'
+     + '<div><small>담당</small><b>전담 김 매니저 / 대체 이 매니저</b></div>'
+     + '</div>';
+  h += '<div class="viewer"><span class="small muted">지금 보는 사람</span><div class="seg" role="group">'
+     + '<button data-viewer="main" class="'+(v==="main"?"on":"")+'">김 매니저 · 전담</button>'
+     + '<button data-viewer="sub" class="'+(v==="sub"?"on":"")+'">이 매니저 · 대체 담당</button>'
+     + '</div><span class="tag live">눌러 보세요</span></div>';
+  if(v==="sub"){
+    h += '<div class="handover"><b>김 매니저가 오늘 휴가입니다. 같은 카드를 그대로 이어받았습니다.</b>'
+       + ' <span class="tag ai">AI 정리 초안 · 담당자 확인</span>'
+       + '<ol><li>오찬은 개별 룸, 90분 여유 — '+(done? "오늘은 <b>"+fmt(done.o.lunch)+"</b>로 변경됨":"13:00 한식당")+'</li>'
+       + '<li>배우자분 점심이 13:30을 넘지 않게'+(done && done.o.kind==="B" ? " — 오늘은 예비 차량으로 먼저 이동":"")+'</li>'
+       + '<li>김포공항 17:20 출발 고정 (탑승 1시간 전 도착)</li></ol></div>';
+  }
+  h += '<div class="grid g2">';
+  h += '<div class="box"><h3>지난 방문에서 남긴 요청 <span class="small muted">'+mem.length+'건</span></h3><div class="box-b"><ul class="mem">';
+  mem.forEach(function(m){ h += '<li'+(m.isNew?' class="new"':'')+'><span class="cat">'+m.cat+'</span><div>'+esc(m.txt)+(m.isNew?' <span class="pill ok">방금 추가</span>':'')+'<span class="src">'+m.src+'</span></div></li>'; });
+  h += '</ul></div></div>';
+
+  h += '<div class="grid" style="align-content:start">';
+  h += '<div class="box"><h3>변경 내역</h3><div class="box-b"><ul class="tl">';
+  hist.forEach(function(x){ h += '<li'+(x.isNew?' class="new"':'')+'><div class="when">'+x.when+(x.isNew?' <span class="pill ok">2장면에서 추가</span>':'')+'</div>'+esc(x.txt)+'<div class="when">'+x.who+'</div></li>'; });
+  h += '</ul>'+(done?'':'<p class="note">2장면에서 결정하면 오늘 기록이 여기에 추가됩니다.</p>')+'</div></div>';
+
+  h += '<div class="sens"><div class="row" style="justify-content:space-between"><b>유의 사항 (민감 정보)</b><span><span class="tag lock">승인된 사람만 열람</span> <span class="tag">AI에 보내지 않음</span></span></div>';
+  var open = sens==="open";
+  h += '<div class="lockline"><span>식사 제한 · 알레르기</span><span class="'+(open?'':'blur')+'">'+(open?'<b>갑각류 알레르기</b>':'●●●●● ●●●●')+'</span></div>';
+  h += '<div class="lockline"><span>종교 · 식사 관련</span><span class="'+(open?'':'blur')+'">'+(open?'<b>식사 중 주류 제외</b>':'●●● ●●●●')+'</span></div>';
+  h += '<div class="lockline"><span>건강 관련</span><span>'+(open?'공유된 내용 없음':'<span class="blur">●●●●</span>')+'</span></div>';
+  if(sens==="locked"){
+    h += '<div class="row" style="margin-top:10px"><button class="btn sm" data-sens="req">열람 요청 (사유: 오찬 메뉴 확인)</button><span class="small muted">승인은 사람별로 따로 받습니다</span></div>';
+  } else if(sens==="req"){
+    h += '<div class="row" style="margin-top:10px"><span class="pill wait">비서실 승인 대기</span><button class="btn sm bronze" data-sens="ok">(시연) 비서실이 승인</button></div>';
+  } else {
+    h += '<p class="note" style="margin-top:8px">열람 기록: 오늘 '+(v==="main"?"김 매니저":"이 매니저")+' 열람 · 비서실 승인 · 사유 "오찬 메뉴 확인"</p>';
+  }
+  h += '</div>';
+  h += '</div></div>';
+  h += '<p class="note">이 카드는 고객 코드로 관리합니다. 실명·여권·카드 번호는 받지 않습니다. <span class="tag later">실제 저장소 연결은 시범 운영 때</span></p>';
+  $("#s1body").innerHTML = h;
+}
+
+/* ---------- SCENE 2 ---------- */
+function schedRows(){
+  var o = S.done ? S.done.o : null, d = S.delay, live = S.phase!=="idle" && !S.done;
+  var rows = [];
+  rows.push({t:"09:40", d:"파라다이스시티 출발 · 차량 1", cls:"done"});
+  rows.push({t: o? '<s>11:00–12:30</s><em>~'+fmt(o.meetEnd)+'</em>' : (live? '<s>11:00–12:30</s><em>~'+fmt(P.meetEnd0+d)+' 예상</em>' : "11:00–12:30"),
+             d:"그룹 면담 · 본사 "+(o? '<span class="pill warn">'+d+'분 연장</span>' : (S.phase==="idle"?'<span class="pill wait">진행 중</span>':'<span class="pill warn">연장 중</span>')), cls: o? "":"now"});
+  rows.push({t:"11:00–12:30", d:"배우자분 · 인근 갤러리 관람 (가이드 동행)"});
+  if(o){
+    rows.push({t:'<s>13:00</s>'+fmt(o.lunch)+'–'+fmt(o.lunchEnd), d:"오찬 · "+o.place+' <span class="pill ok">변경 확정</span>'+(o.kind==="B"?'<br><span class="small muted">배우자분 12:40 예비 차량으로 먼저 이동</span>':'')});
+    rows.push({t:'<s>15:00</s>'+fmt(o.loungeStart)+'–'+fmt(o.loungeEnd), d:'파라다이스 카지노 워커힐 · VIP 라운지 <span class="pill ok">알림 확인</span>'});
+  } else {
+    rows.push({t:"13:00–14:30", d:"오찬 · 한식당 개별 룸 (가상)"+(live?' <span class="pill warn">영향</span>':'')});
+    rows.push({t:"15:00–16:30", d:"파라다이스 카지노 워커힐 · VIP 라운지"+(live?' <span class="pill warn">영향</span>':'')});
+  }
+  rows.push({t:"17:20", d:"김포공항으로 출발 <span class=\"pill wait\">고정</span>"});
+  rows.push({t:"19:00", d:"김포 → 김해 항공편 · 파라다이스 호텔 부산 숙박"});
+  $("#sched").innerHTML = rows.map(function(r){ return '<li class="'+(r.cls||"")+'"><span class="t">'+r.t+'</span><span class="d">'+r.d+'</span></li>'; }).join("");
+}
+
+var STEPS = ["오늘 일정과 이동 시간 확인","고객 기억 카드에서 관련 요청 4건 확인","식당 마지막 주문 · 공항 출발 시각 확인","대안 3가지 비교 · 추천"];
+function r2(){
+  schedRows();
+  var h = '', ph = S.phase;
+  h += '<div class="alert"><h4>돌발 상황 · 기사 보고 12:28</h4>"면담이 길어지고 있습니다. 비서실 말씀으로는 조금 더 걸린다고 합니다."';
+  h += '<div style="margin-top:12px"><div class="small muted" style="margin-bottom:6px">예상 연장 시간</div><div class="row"><div class="seg" role="group">';
+  [20,40,60,90].forEach(function(m){ h += '<button data-delay="'+m+'" class="'+(S.delay===m?"on":"")+'" '+(ph!=="idle"&&ph!=="options"?"disabled":"")+'>'+m+'분</button>'; });
+  h += '</div></div></div>';
+  if(ph==="idle"){
+    h += '<div class="row" style="margin-top:14px"><button class="btn" id="askAI">AI에게 대안 요청</button><span class="small muted">시간을 바꿔 보시면 대안이 달라집니다</span></div>';
+  }
+  if(ph!=="idle"){
+    h += '<ul class="think">';
+    STEPS.forEach(function(s,i){ var c = (ph==="thinking") ? (i<S.step?"on":(i===S.step?"run":"")) : "on"; h += '<li class="'+c+'">'+s+'</li>'; });
+    h += '</ul>';
+  }
+  h += '</div>';
+  h += '<p class="note">시연 화면의 대안은 정해진 규칙으로 계산한 예시입니다. 시범 운영에서는 AI가 초안을 쓰고 담당자가 확인합니다. <span class="tag later">AI 연결은 시범 운영 때</span></p>';
+  $("#s2panel").innerHTML = h;
+
+  // options
+  var oh = '';
+  if(ph!=="idle" && ph!=="thinking"){
+    var rec = recommend(S.delay);
+    oh += '<h3 style="margin:22px 0 0;font-size:18px">AI가 낸 대안 3가지 <span class="tag ai">초안</span> <span class="small muted" style="font-weight:400">— 연장 '+S.delay+'분 기준. 하나를 골라 주세요.</span></h3>';
+    oh += '<div class="opts">';
+    ["A","B","C"].forEach(function(k){
+      var o = plan(k, S.delay), isRec = k===rec && o.feasible, sel = S.pick===k;
+      var locked = !!S.done || ph==="pending" || ph==="running";
+      oh += '<button class="opt'+(isRec?" rec":"")+(sel?" sel":"")+(o.feasible?"":" off")+'" data-pick="'+k+'" '+((!o.feasible||locked)?"disabled":"")+'>';
+      oh += '<div class="oh"><b>'+k+'. '+NAMES[k]+'</b>'+(isRec?'<span class="pill ok">추천</span>':(o.feasible?'':'<span class="pill no">불가</span>'))+'</div><div class="ob">';
+      if(!o.feasible){ oh += '<p style="margin:0">'+o.off+'</p>'; }
+      else {
+        oh += '<h5>바뀌는 일정</h5><ul><li>오찬 '+fmt(o.lunch)+'–'+fmt(o.lunchEnd)+' · '+o.place+'</li>'+(k==="B"?'<li>배우자분 12:40 먼저 이동</li>':'')+(o.spouseTea?'<li>배우자분 갤러리 카페 다과 먼저</li>':'')+'<li>워커힐 라운지 '+fmt(o.loungeStart)+'–'+fmt(o.loungeEnd)+'</li><li>김포 출발 17:20 유지</li></ul>';
+        oh += '<h5>연락할 곳 '+o.contacts.length+'곳</h5><div class="small">'+o.contacts.map(function(c){return c[0];}).join(", ")+'</div>';
+        oh += '<h5>근거 (고객 기억 카드)</h5><div>'+o.why.map(function(w){return '<span class="why">'+w+'</span>';}).join("")+'</div>';
+        if(o.risks.length){ oh += '<h5>확인할 점</h5><ul>'+o.risks.map(function(r){return '<li>'+r+'</li>';}).join("")+'</ul>'; }
+      }
+      oh += '</div>';
+      if(o.feasible){ oh += '<div class="of">추가 비용 <b>'+(o.cost?won(o.cost):"없음")+'</b>'+(o.cost?' · '+o.costNote:'')+'<br><span class="muted">'+(o.needSec?'비서실 승인 필요 (한도 초과)':'투어 전담자 승인 (한도 30만 원 이내)')+'</span></div>'; }
+      oh += '</button>';
+    });
+    oh += '</div><p class="note">추가 비용 승인 기준(예시): 30만 원 이하는 투어 전담자, 넘으면 비서실. 실제 한도는 그룹과 협의해 정합니다.</p>';
+  }
+  $("#s2opts").innerHTML = oh;
+
+  // decide
+  var dh = '';
+  if(S.pick && (ph==="options"||ph==="pending"||ph==="running"||ph==="done")){
+    var o = plan(S.pick, S.delay);
+    if(!S.drafts._key || S.drafts._key !== S.pick+S.delay){ S.drafts = drafts(o); S.drafts._key = S.pick+S.delay; }
+    dh += '<div class="grid g-side" style="margin-top:18px">';
+    dh += '<div class="box drafts"><div class="box-h">보낼 문안 <span class="tag ai">AI 초안 · 고칠 수 있음</span></div><div class="dtabs">';
+    DTABS.forEach(function(t){ dh += '<button data-dtab="'+t[0]+'" class="'+(S.dtab===t[0]?"on":"")+'">'+t[1]+'</button>'; });
+    dh += '</div><textarea id="draft" '+(ph==="running"||ph==="done"?"readonly":"")+' aria-label="문안">'+esc(S.drafts[S.dtab])+'</textarea>';
+    dh += '<div class="approve">';
+    if(ph==="options"){
+      if(o.needSec && !S.costOk){
+        dh += '<span class="small">추가 비용 '+won(o.cost)+' — 투어 한도를 넘어 <b>비서실 승인</b>이 먼저 필요합니다.</span><button class="btn bronze" id="reqSec">비서실에 비용 승인 요청</button>';
+      } else {
+        dh += '<span class="small">선택: <b>'+S.pick+'. '+NAMES[S.pick]+'</b><br><span class="muted">승인하면 '+o.contacts.length+'곳에 연락이 나갑니다 (시연: 실제 발송 없음)</span></span><button class="btn" id="approve">전담자 승인하고 실행</button>';
+      }
+    } else if(ph==="pending"){
+      dh += '<span class="small"><span class="pill wait">비서실 승인 대기</span> 비용 '+won(o.cost)+' · '+o.costNote+'</span><button class="btn bronze" id="secOk">(시연) 비서실이 승인</button>';
+    } else if(ph==="running"){
+      dh += '<span class="small">연락을 보내는 중입니다…</span>';
+    } else {
+      dh += '<span class="small"><b>실행 완료.</b> 문안은 기록에 남았습니다.</span><button class="btn line sm" id="redo">다른 시간으로 다시 해 보기</button>';
+    }
+    dh += '</div></div>';
+
+    dh += '<div class="grid" style="align-content:start">';
+    dh += '<div class="box"><h3>연락 진행 <span class="small muted">시연: 실제 발송 없음</span></h3><div class="box-b"><ul class="exec">';
+    o.contacts.forEach(function(c,i){
+      var st = S.exec[i]||"", pill = st==="ok"?'<span class="pill ok">확인됨</span>':(st==="sent"?'<span class="pill warn">보냄</span>':'<span class="pill wait">대기</span>');
+      dh += '<li><span><b>'+c[0]+'</b><br><span class="small muted">'+c[1]+'</span></span>'+pill+'</li>';
+    });
+    dh += '</ul></div></div>';
+    if(S.done){
+      dh += '<div class="result"><h4>처리 완료</h4>비서실은 <b>결과 보고 1건</b>만 받았습니다. 식당·기사·라운지·수행 비서 연락은 전담자가 처리했습니다.'
+         + '<div style="margin-top:12px;padding-top:10px;border-top:1px solid #c9dccf"><div class="small muted">다음 방문에 반영할 메모 <span class="tag ai">AI 정리 초안</span></div>'
+         + '<div style="margin:4px 0 8px">'+esc(S.done.memo)+'</div>'
+         + (S.memAdded ? '<span class="pill ok">고객 기억 카드에 추가됨</span>' : '<button class="btn sm" id="addMem">확인하고 기억 카드에 추가</button>')
+         + '</div><div class="row" style="margin-top:12px"><button class="btn line sm" data-go="1">1장면에서 기록 보기</button><button class="btn line sm" data-go="3">3장면에서 연계 보기</button></div></div>';
+    }
+    dh += '</div></div>';
+  }
+  $("#s2decide").innerHTML = dh;
+}
+
+function askAI(){
+  S.phase = "thinking"; S.step = 0; S.pick = null; render();
+  var tick = function(){
+    S.step++;
+    if(S.step >= STEPS.length){ S.phase = "options"; S.pick = recommend(S.delay); S.dtab="sec"; render(); return; }
+    render(); setTimeout(tick, 520);
+  };
+  setTimeout(tick, 520);
+}
+function runExec(){
+  var o = plan(S.pick, S.delay);
+  S.phase = "running"; S.exec = []; render();
+  var i = 0;
+  var next = function(){
+    if(i >= o.contacts.length){
+      S.phase = "done";
+      var memo = o.kind==="B" ? "면담 뒤 오찬은 "+Math.max(30,S.delay)+"분 이상 여유를 두고, 배우자분은 면담 중 별도 일정과 예비 차량을 준비합니다."
+               : o.kind==="C" ? "면담이 길어질 수 있으니 면담 장소 인근 식당을 예비로 함께 확보합니다."
+               : "면담 뒤 오찬은 "+Math.max(30,S.delay)+"분 이상 여유를 두고 잡습니다.";
+      var histTxt = "면담 "+S.delay+"분 지연 → "+NAMES[o.kind]+" (오찬 "+fmt(o.lunch)+", 라운지 "+fmt(o.loungeStart)+")"+(o.cost?", 추가 비용 "+won(o.cost)+(o.needSec?" 비서실 승인":" 투어 승인"):"");
+      S.done = {o:o, memo:memo, histTxt:histTxt};
+      var now = fmt(P.meetEnd0 + 2);
+      S.feedNew = [
+        {when:now, txt:"투어 전담팀: 면담 "+S.delay+"분 지연에 따른 일정 변경 승인 ("+o.kind+"안)"},
+        o.needSec ? {when:now, txt:"비서실: 추가 비용 "+won(o.cost)+" 승인 ("+o.costNote+")"} : null,
+        {when:fmt(P.meetEnd0 + 4), txt:"워커힐 VIP 라운지: 방문 시간 "+fmt(o.loungeStart)+" 변경 확인"},
+        {when:fmt(P.meetEnd0 + 5), txt:"비서실: 결과 보고 수신"}
+      ].filter(Boolean);
+      render(); return;
+    }
+    S.exec[i] = "sent"; render();
+    var k = i;
+    setTimeout(function(){ S.exec[k] = "ok"; render(); }, 380);
+    i++; setTimeout(next, 430);
+  };
+  next();
+}
+
+/* ---------- SCENE 3 ---------- */
+var ROLES = [
+  ["sec","비서실"],["tour","투어 전담팀"],["pcity","파라다이스시티"],["wk","워커힐 VIP 라운지"],["busan","파라다이스 호텔 부산"],["drv","협력 기사"]
+];
+function viewRows(){
+  var o = S.done ? S.done.o : null;
+  var lunch = o ? fmt(o.lunch) : "13:00", lounge = o ? fmt(o.loungeStart)+"–"+fmt(o.loungeEnd) : "15:00–16:30";
+  var L = null;
+  var rows = [
+    ["게스트 표기", {sec:"A 회장님 · PG-0417", tour:"A 회장님 · PG-0417", pcity:"PG-0417 · 회장님", wk:"PG-0417 · 회장님", busan:"PG-0417 · 회장님", drv:"PG-0417 · 회장님"}],
+    ["방문 목적 (기밀)", {sec:"그룹 면담 · 협력 논의", tour:"그룹 면담 (세부 내용 비공개)", pcity:L, wk:L, busan:L, drv:L}],
+    ["일정", {sec:"전체 일정", tour:"전체 일정 · 변경 이력", pcity:"1일차 체크인 · 스파 · 2일차 09:40 출발", wk:"2일차 방문 "+lounge, busan:"2일차 밤 도착 · 3일차 일정", drv:"자기 운행 구간만 (인계 카드)"}],
+    ["동반", {sec:"배우자분 · 수행 비서", tour:"배우자분 · 수행 비서 · 별도 일정", pcity:"동반 2명", wk:"동반 2명", busan:"동반 2명", drv:"탑승 인원 3명"}],
+    ["식사 제한 (민감)", {sec:"열람 가능", tour:"승인된 담당자만 열람", pcity:"식음 담당만 열람 (승인됨)", wk:L, busan:"식음 담당만 열람 (승인됨)", drv:L}],
+    ["객실 · 차량 선호", {sec:"요약 열람", tour:"전체", pcity:"객실 선호", wk:L, busan:"객실 선호", drv:"뒷좌석 온도 · 생수 상온"}],
+    ["비용 · 정산", {sec:"전체 · 한도 초과 승인", tour:"전체 (한도 내 승인)", pcity:"자기 사업장 청구분", wk:"자기 사업장 청구분", busan:"자기 사업장 청구분", drv:"운행 요금만"}],
+    ["오늘 변경", {sec: o?"결과 보고 수신 · 오찬 "+lunch:"없음", tour: o?"처리 완료 ("+o.kind+"안)":"없음", pcity:L, wk: o?"방문 시간 변경 알림 → "+fmt(o.loungeStart):"없음", busan: o?"변동 없음 (도착 시각 유지)":"없음", drv: o?"인계 카드 갱신됨":"없음"}]
+  ];
+  return rows;
+}
+function r3(){
+  var o = S.done ? S.done.o : null;
+  var nodes = [
+    {step:"01 의뢰", name:"비서실", who:"방문 목적 · 공유 정보 · 예산 결정", job:"승인 완료: 공유 범위, 예산", st:"ok", stT:"승인 완료", upd: o? "결과 보고 받음"+(o.needSec?" · 비용 승인":"") : ""},
+    {step:"02 전담", name:"투어 전담팀", who:"전담 김 매니저 · 대체 이 매니저", job:"예약부터 귀환까지 책임", st:"warn", stT:"진행 중", upd: o? "지연 대응 완료 ("+o.kind+"안)":""},
+    {step:"03 1일차", name:"파라다이스시티", who:"객실 · 씨메르 스파", job:"체크인 · 스파 · 다음 날 출발", st:"ok", stT:"완료"},
+    {step:"04 2일차", name:"파라다이스 카지노 워커힐", who:"VIP 라운지", job:"방문 "+(o? fmt(o.loungeStart)+"–"+fmt(o.loungeEnd) : "15:00–16:30"), st:"wait", stT:"예정", upd: o? "시간 변경 알림 확인":""},
+    {step:"05 2~3일차", name:"파라다이스 호텔 부산", who:"객실 · 식음", job:"밤 도착 · 3일차 일정", st:"wait", stT:"예정"},
+    {step:"다음 방문", name:"제주 · 도고", who:"파라다이스 카지노 제주 · 파라다이스 스파 도고", job:"후보 · 아직 공유한 정보 없음", st:"wait", stT:"대기", wait:true}
+  ];
+  $("#flow").innerHTML = nodes.map(function(n){
+    return '<div class="node'+(n.wait?" wait":"")+'"><div class="step en">'+n.step+'</div><h4>'+n.name+'</h4><div class="who">'+n.who+'</div><div class="job">'+n.job+'</div><span class="pill '+n.st+'" style="margin-left:0">'+n.stT+'</span>'+(n.upd?'<div class="upd">'+n.upd+'</div>':'')+'</div>';
+  }).join("");
+
+  $("#roles").innerHTML = ROLES.map(function(r){ return '<button data-dept="'+r[0]+'" class="'+(S.dept===r[0]?"on":"")+'">'+r[1]+'</button>'; }).join("");
+  var rows = viewRows(), shown = 0;
+  $("#vt").innerHTML = rows.map(function(r){
+    var v = r[1][S.dept];
+    if(v) shown++;
+    return '<tr><th>'+r[0]+'</th>'+(v? '<td>'+esc(v)+'</td>' : '<td class="locked">🔒 공유 대상 아님</td>')+'</tr>';
+  }).join("");
+  var name = ROLES.filter(function(r){return r[0]===S.dept;})[0][1];
+  $("#vtNote").textContent = name+" 화면에는 "+rows.length+"개 항목 중 "+shown+"개만 보입니다. 공유 범위는 비서실이 정하고, 그룹과 합의한 기준을 따릅니다.";
+
+  var base = [
+    {when:"D-7", txt:"비서실: 방문 의뢰 · 공유 정보 범위 · 예산 승인"},
+    {when:"D-5", txt:"투어: 식당·차량 예약, 대안 식당과 예비 차량 확보"},
+    {when:"D-1", txt:"파라다이스시티 · 워커힐 · 호텔부산: 일정 공유 확인"},
+    {when:"1일차", txt:"파라다이스시티: 체크인 완료 · 스파 이용"}
+  ];
+  var all = base.map(function(x){return '<li><span class="when">'+x.when+'</span>'+esc(x.txt)+'</li>';}).join("")
+          + S.feedNew.map(function(x){return '<li class="new"><span class="when">'+x.when+'</span>'+esc(x.txt)+'</li>';}).join("");
+  if(!S.feedNew.length) all += '<li class="muted">2장면에서 결정하면 오늘 알림이 여기에 추가됩니다.</li>';
+  $("#feed").innerHTML = all;
+
+  var dash = 'stroke-dasharray="4 4"';
+  $("#route").innerHTML =
+    '<svg viewBox="0 0 320 220" role="img" aria-label="인천, 서울, 부산 이동 경로와 다음 방문 후보 제주, 도고">'
+   +'<g font-family="Noto Sans KR, sans-serif" font-size="12" fill="#1d2129">'
+   +'<path d="M40 50 L95 56 L245 170" fill="none" stroke="#9d836a" stroke-width="2"/>'
+   +'<path d="M95 56 L105 100" fill="none" stroke="#aab0b8" stroke-width="1.5" '+dash+'/>'
+   +'<path d="M245 170 L80 205" fill="none" stroke="#aab0b8" stroke-width="1.5" '+dash+'/>'
+   +'<circle cx="40" cy="50" r="5" fill="#9d836a"/><text x="14" y="36">인천 · 1일차</text>'
+   +'<circle cx="95" cy="56" r="5" fill="#9d836a"/><text x="104" y="52">서울 · 2일차</text>'
+   +'<circle cx="245" cy="170" r="5" fill="#9d836a"/><text x="200" y="196">부산 · 2~3일차</text>'
+   +'<circle cx="105" cy="100" r="4" fill="#fff" stroke="#8a8f98" stroke-width="1.5"/><text x="114" y="104" fill="#8a8f98">도고 (후보)</text>'
+   +'<circle cx="80" cy="205" r="4" fill="#fff" stroke="#8a8f98" stroke-width="1.5"/><text x="20" y="190" fill="#8a8f98">제주 (후보)</text>'
+   +'</g></svg>';
+}
+
+function render(){ if(S.scene===1) r1(); else if(S.scene===2) r2(); else if(S.scene===3) r3(); }
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener("click", function(e){
+  var t = e.target.closest("button"); if(!t || t.disabled) return;
+  if(t.dataset.s) return go(+t.dataset.s);
+  if(t.dataset.go) return go(+t.dataset.go);
+  if(t.dataset.viewer){ S.viewer = t.dataset.viewer; return render(); }
+  if(t.dataset.sens){ S.sens[S.viewer] = t.dataset.sens==="req" ? "req" : "open"; return render(); }
+  if(t.dataset.delay){
+    S.delay = +t.dataset.delay;
+    if(S.phase==="options"){ S.pick = recommend(S.delay); S.costOk=false; }
+    return render();
+  }
+  if(t.id==="askAI") return askAI();
+  if(t.dataset.pick){ saveDraft(); S.pick = t.dataset.pick; S.costOk=false; S.dtab="sec"; return render(); }
+  if(t.dataset.dtab){ saveDraft(); S.dtab = t.dataset.dtab; return render(); }
+  if(t.id==="reqSec"){ saveDraft(); S.phase = "pending"; return render(); }
+  if(t.id==="secOk"){ S.costOk = true; S.phase = "options"; saveDraft(); return runExec(); }
+  if(t.id==="approve"){ saveDraft(); return runExec(); }
+  if(t.id==="addMem"){ S.memAdded = true; return render(); }
+  if(t.id==="redo"){ S.phase="idle"; S.pick=null; S.done=null; S.exec=[]; S.costOk=false; S.memAdded=false; S.feedNew=[]; S.drafts={}; return render(); }
+  if(t.dataset.dept){ S.dept = t.dataset.dept; return render(); }
+  if(t.id==="resetAll"){ fresh(); return go(1); }
+});
+function saveDraft(){ var ta = $("#draft"); if(ta && S.drafts && !ta.readOnly) S.drafts[S.dtab] = ta.value; }
+document.addEventListener("input", function(e){ if(e.target.id==="draft") S.drafts[S.dtab] = e.target.value; });
+
+var m = /^#s([1-4])$/.exec(location.hash);
+go(m ? +m[1] : 1, true);
+})();
+</script>
+</body>
+</html>
